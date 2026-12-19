@@ -73,6 +73,8 @@
   "tools": [
     {
       "name": "finance_forecast",
+      "label": "Forecast",
+      "help": "Your budget and goals month by month into the future, with a chart.",
       "description": "Forecast on top of the user's Surplus budget and goals, month by month, with an image. Use for future money questions that aren't about a saved plan. 'planned' adds one-off costs for 'what if we buy X'. The user sees its tables directly.",
       "command": [
         "bridge",
@@ -99,11 +101,13 @@
       "parameters": {
         "from": {
           "type": "string",
-          "description": "First month, YYYY-MM"
+          "description": "First month, YYYY-MM",
+          "label": "From"
         },
         "to": {
           "type": "string",
-          "description": "Last month (default: December this year), YYYY-MM"
+          "description": "Last month (default: December this year), YYYY-MM",
+          "label": "To"
         },
         "bonus": {
           "type": "string",
@@ -112,7 +116,8 @@
             "no",
             "both"
           ],
-          "description": "Default yes"
+          "description": "Default yes",
+          "label": "Include bonuses"
         },
         "by": {
           "type": "string",
@@ -120,7 +125,8 @@
             "month",
             "year"
           ],
-          "description": "Rows per"
+          "description": "Rows per",
+          "label": "Group by"
         },
         "people": {
           "type": "string",
@@ -128,11 +134,13 @@
             "yes",
             "no"
           ],
-          "description": "Each earner's full table"
+          "description": "Each earner's full table",
+          "label": "Per person"
         },
         "planned": {
           "type": "string",
-          "description": "One-off costs: 'YYYY-MM amount what' separated by '; '"
+          "description": "One-off costs: 'YYYY-MM amount what' separated by '; '",
+          "label": "One-off costs"
         }
       },
       "timeout": 40,
@@ -141,6 +149,8 @@
     },
     {
       "name": "finance_plan_save",
+      "label": "New plan",
+      "help": "Make a saved plan from your take-home and a list of costs. Surplus isn't changed.",
       "description": "Make a NEW saved custom plan: from scratch, take-home from Surplus and only the listed costs (Surplus' budget and goals left out, Surplus unchanged). mode=replace rewrites a plan's whole list. The user sees its tables directly.",
       "command": [
         "bridge",
@@ -169,15 +179,19 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "items": {
           "type": "string",
-          "description": "'; '-separated. Once: 'YYYY-MM amount what'. Every month: 'monthly amount what' (+ 'from YYYY-MM'/'until YYYY-MM'). Add 'for <name>' only if the user said that person pays alone."
+          "description": "'; '-separated. Once: 'YYYY-MM amount what'. Every month: 'monthly amount what' (+ 'from YYYY-MM'/'until YYYY-MM'). Add 'for <name>' only if the user said that person pays alone.",
+          "label": "Items",
+          "help": "Separate several with ;"
         },
         "pay": {
           "type": "string",
-          "description": "'; '-separated '<name> <field> <amount> [timing]'. Fields: salary, allowance, freelance (per month), other (per year), 13th month (per year, paid in Dec; default one month's basic), bonus (other bonuses, separate from the 13th). Bonus timing: 'every quarter', 'monthly', 'in march and september'; with a timing the amount is per payout unless followed by 'a year' ('60000 a year, paid quarterly'). '<name> reset' = Surplus' figures."
+          "description": "'; '-separated '<name> <field> <amount> [timing]'. Fields: salary, allowance, freelance (per month), other (per year), 13th month (per year, paid in Dec; default one month's basic), bonus (other bonuses, separate from the 13th). Bonus timing: 'every quarter', 'monthly', 'in march and september'; with a timing the amount is per payout unless followed by 'a year' ('60000 a year, paid quarterly'). '<name> reset' = Surplus' figures.",
+          "label": "Pay"
         },
         "mode": {
           "type": "string",
@@ -185,15 +199,18 @@
             "add",
             "replace"
           ],
-          "description": "Default add"
+          "description": "Default add",
+          "label": "Mode"
         },
         "from": {
           "type": "string",
-          "description": "First month, YYYY-MM"
+          "description": "First month, YYYY-MM",
+          "label": "From"
         },
         "to": {
           "type": "string",
-          "description": "Last month, YYYY-MM"
+          "description": "Last month, YYYY-MM",
+          "label": "To"
         },
         "bonus": {
           "type": "string",
@@ -202,7 +219,8 @@
             "no",
             "both"
           ],
-          "description": "Default yes"
+          "description": "Default yes",
+          "label": "Include bonuses"
         }
       },
       "required": [
@@ -215,6 +233,8 @@
     },
     {
       "name": "finance_plan_add",
+      "label": "Add to a plan",
+      "help": "Add items to a plan, or change one.",
       "description": "Add items to an existing plan or change one (same name and month replaces it), e.g. 'add groceries 6000 a month', 'make Boracay 60000', 'make X shared' (send it without 'for'). The user sees its tables directly.",
       "command": [
         "bridge",
@@ -228,11 +248,14 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "items": {
           "type": "string",
-          "description": "'; '-separated. Once: 'YYYY-MM amount what'. Every month: 'monthly amount what' (+ 'from YYYY-MM'/'until YYYY-MM'). Add 'for <name>' only if the user said that person pays alone."
+          "description": "'; '-separated. Once: 'YYYY-MM amount what'. Every month: 'monthly amount what' (+ 'from YYYY-MM'/'until YYYY-MM'). Add 'for <name>' only if the user said that person pays alone.",
+          "label": "Items",
+          "help": "Separate several with ;"
         },
         "preview": {
           "type": "string",
@@ -240,7 +263,9 @@
             "yes",
             "no"
           ],
-          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'"
+          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'",
+          "label": "Preview only",
+          "help": "Show what would change without saving"
         }
       },
       "required": [
@@ -253,6 +278,8 @@
     },
     {
       "name": "finance_plan_pay",
+      "label": "Change a plan's pay",
+      "help": "Change the pay a plan uses, such as a raise from a given month. Surplus isn't changed.",
       "description": "Change the pay a plan uses (one call, all changes); Surplus is not changed. Projected income growth: 'Sam raise 5%' or 'Sam raise 3000' (a month) with starting=<month>; 'every year' repeats a raise yearly ('Sam raise 5% every year'); extra side income on top: 'Sam freelance +8000' (a plain amount REPLACES that pay). The user sees its tables directly.",
       "command": [
         "bridge",
@@ -272,11 +299,13 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "changes": {
           "type": "string",
-          "description": "'; '-separated '<name> <field> <amount> [timing]'. Fields: salary, allowance, freelance (per month), other (per year), 13th month (per year, paid in Dec; default one month's basic), bonus (other bonuses, separate from the 13th). Bonus timing: 'every quarter', 'monthly', 'in march and september'; with a timing the amount is per payout unless followed by 'a year' ('60000 a year, paid quarterly'). '<name> reset' = Surplus' figures. Raises: 'Sam raise 5%' / 'Sam raise 5% every year'; extra income: 'Sam freelance +8000'."
+          "description": "'; '-separated '<name> <field> <amount> [timing]'. Fields: salary, allowance, freelance (per month), other (per year), 13th month (per year, paid in Dec; default one month's basic), bonus (other bonuses, separate from the 13th). Bonus timing: 'every quarter', 'monthly', 'in march and september'; with a timing the amount is per payout unless followed by 'a year' ('60000 a year, paid quarterly'). '<name> reset' = Surplus' figures. Raises: 'Sam raise 5%' / 'Sam raise 5% every year'; extra income: 'Sam freelance +8000'.",
+          "label": "Changes"
         },
         "preview": {
           "type": "string",
@@ -284,11 +313,14 @@
             "yes",
             "no"
           ],
-          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'"
+          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'",
+          "label": "Preview only",
+          "help": "Show what would change without saving"
         },
         "starting": {
           "type": "string",
-          "description": "Only from this month on (2027-06 or 'June'), e.g. a raise or new side income later in the plan. Leave out to change pay for the whole plan"
+          "description": "Only from this month on (2027-06 or 'June'), e.g. a raise or new side income later in the plan. Leave out to change pay for the whole plan",
+          "label": "Starting"
         }
       },
       "required": [
@@ -301,6 +333,8 @@
     },
     {
       "name": "finance_plan_run",
+      "label": "Show a plan",
+      "help": "Show a saved plan again, with its set-aside and projected savings.",
       "description": "Show a saved plan again (its image also has the set-aside plan and projected savings). The user sees its tables directly. Leave people/bonus out unless asked.",
       "command": [
         "bridge",
@@ -325,15 +359,18 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "from": {
           "type": "string",
-          "description": "First month, YYYY-MM"
+          "description": "First month, YYYY-MM",
+          "label": "From"
         },
         "to": {
           "type": "string",
-          "description": "Last month, YYYY-MM"
+          "description": "Last month, YYYY-MM",
+          "label": "To"
         },
         "bonus": {
           "type": "string",
@@ -342,7 +379,8 @@
             "no",
             "both"
           ],
-          "description": ""
+          "description": "",
+          "label": "Include bonuses"
         },
         "people": {
           "type": "string",
@@ -350,7 +388,8 @@
             "yes",
             "no"
           ],
-          "description": ""
+          "description": "",
+          "label": "Per person"
         },
         "by": {
           "type": "string",
@@ -358,7 +397,8 @@
             "month",
             "year"
           ],
-          "description": ""
+          "description": "",
+          "label": "Group by"
         }
       },
       "required": [
@@ -370,6 +410,8 @@
     },
     {
       "name": "finance_plan_breakdown",
+      "label": "Plan breakdown",
+      "help": "A plan's costs by month, its pay, and how much to set aside each month.",
       "description": "A plan's costs by month, its pay, and a set-aside plan (how much to save each month for the one-offs, tightest month, emergency fund, free to save), with an image. For 'breakdown', 'one-offs', 'how do I plan each month'. The user sees it directly; advice only from its 'What this means' lines.",
       "command": [
         "bridge",
@@ -382,7 +424,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "bonus": {
           "type": "string",
@@ -390,7 +433,8 @@
             "yes",
             "no"
           ],
-          "description": ""
+          "description": "",
+          "label": "Include bonuses"
         }
       },
       "required": [
@@ -402,6 +446,8 @@
     },
     {
       "name": "finance_plan_list",
+      "label": "Plans",
+      "help": "Your saved plans.",
       "description": "The saved plans.",
       "command": [
         "bridge",
@@ -412,6 +458,8 @@
     },
     {
       "name": "finance_plan_change",
+      "label": "Change plan items",
+      "help": "Move items to another month or change what they cost.",
       "description": "Change items already in a saved plan, in one step: move them to another month and/or make them cost a different amount ('move the PS5 to December', 'make the laptop 40k', 'the sofa is 25000 now'). Change items already in a saved plan, in ONE call: move them to another month and/or change their amount. Use this whenever the user says move, postpone, push back, reschedule, buy it in another month, or change the price of something in a plan. Items are found by words in their name ('ps5' finds every PS5 item); the plan is found automatically if the name is missing or wrong. Only say an item was moved or changed if this tool's output starts with 'Changed in the plan'. The user sees its tables directly. For 'what if I move/change X', send preview=yes: it shows before vs after and saves nothing.",
       "command": [
         "bridge",
@@ -433,19 +481,24 @@
       "parameters": {
         "items": {
           "type": "string",
-          "description": "Words from the item names, '; '-separated, e.g. 'ps5' or 'ps5; macbook'. '2027-07 ps5' changes only July's"
+          "description": "Words from the item names, '; '-separated, e.g. 'ps5' or 'ps5; macbook'. '2027-07 ps5' changes only July's",
+          "label": "Items"
         },
         "month": {
           "type": "string",
-          "description": "New month: 2027-12, or a month name like December"
+          "description": "New month: 2027-12, or a month name like December",
+          "label": "Month"
         },
         "amount": {
           "type": "string",
-          "description": "New amount in pesos, digits only, e.g. 40000 (monthly items: per month)"
+          "description": "New amount in pesos, digits only, e.g. 40000 (monthly items: per month)",
+          "label": "New amount",
+          "help": "Monthly items: per month"
         },
         "name": {
           "type": "string",
-          "description": "Plan name, if the user said it, e.g. '2027 Family Plan'"
+          "description": "Plan name, if the user said it, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "preview": {
           "type": "string",
@@ -453,7 +506,9 @@
             "yes",
             "no"
           ],
-          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'"
+          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'",
+          "label": "Preview only",
+          "help": "Show what would change without saving"
         }
       },
       "required": [
@@ -468,6 +523,8 @@
       "max_output": 8000,
       "show": true,
       "name": "finance_plan_copy",
+      "label": "Copy a plan",
+      "help": "Copy a plan under a new name to try changes side by side.",
       "description": "Copy a saved plan under a new name, for A/B testing: copy it, change the copy (finance_plan_change / _add / _pay / _remove on the NEW name), then finance_plan_compare.",
       "command": [
         "bridge",
@@ -478,11 +535,13 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "The plan to copy"
+          "description": "The plan to copy",
+          "label": "Name"
         },
         "new": {
           "type": "string",
-          "description": "Name for the copy, e.g. 'Family Plan B'"
+          "description": "Name for the copy, e.g. 'Family Plan B'",
+          "label": "New name"
         }
       },
       "required": [
@@ -495,6 +554,8 @@
       "max_output": 8000,
       "show": true,
       "name": "finance_plan_compare",
+      "label": "Compare two plans",
+      "help": "Two plans side by side: take-home, costs, savings and the tightest months.",
       "description": "A/B test: compare two saved plans side by side over the same months: take-home, costs, free to save, savings by the end, tightest month, each person's lowest month, months someone is short, what's different, month by month, plus an image. Use for 'compare', 'which is better', 'A vs B'. Repeat its figures exactly; the user sees the tables.",
       "command": [
         "bridge",
@@ -505,11 +566,13 @@
       "parameters": {
         "a": {
           "type": "string",
-          "description": "Plan A name"
+          "description": "Plan A name",
+          "label": "Plan A"
         },
         "b": {
           "type": "string",
-          "description": "Plan B name"
+          "description": "Plan B name",
+          "label": "Plan B"
         }
       },
       "required": [
@@ -522,6 +585,8 @@
       "max_output": 8000,
       "show": true,
       "name": "finance_plan_afford",
+      "label": "When can we afford it?",
+      "help": "The earliest month a new purchase fits in a saved plan.",
       "description": "When can we afford it: the earliest month a NEW purchase fits in a saved plan without anyone's free money dropping below keep (default 0); looks up to 2 years past the plan's end. add=yes also puts it in the plan at that month. Use for 'when can I buy…', 'when can we afford…'.",
       "command": [
         "bridge",
@@ -547,27 +612,34 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name"
+          "description": "Plan name",
+          "label": "Name"
         },
         "amount": {
           "type": "string",
-          "description": "Price in pesos, digits only"
+          "description": "Price in pesos, digits only",
+          "label": "Amount"
         },
         "what": {
           "type": "string",
-          "description": "What it is, e.g. 'PS5 Pro'"
+          "description": "What it is, e.g. 'PS5 Pro'",
+          "label": "What"
         },
         "for": {
           "type": "string",
-          "description": "Only if one person pays it alone: their name"
+          "description": "Only if one person pays it alone: their name",
+          "label": "Whose"
         },
         "keep": {
           "type": "string",
-          "description": "Minimum free money each person keeps every month (pesos), if the user said"
+          "description": "Minimum free money each person keeps every month (pesos), if the user said",
+          "label": "Keep at least",
+          "help": "Minimum free money each person keeps a month"
         },
         "after": {
           "type": "string",
-          "description": "Not before this month (2027-06 or 'June')"
+          "description": "Not before this month (2027-06 or 'June')",
+          "label": "Not before"
         },
         "add": {
           "type": "string",
@@ -575,7 +647,8 @@
             "yes",
             "no"
           ],
-          "description": "yes = also add it to the plan"
+          "description": "yes = also add it to the plan",
+          "label": "Add to the plan"
         }
       },
       "required": [
@@ -588,6 +661,8 @@
       "max_output": 8000,
       "show": true,
       "name": "finance_plan_rename",
+      "label": "Rename a plan",
+      "help": "Give a saved plan a new name.",
       "description": "Rename a saved plan.",
       "command": [
         "bridge",
@@ -598,11 +673,13 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Current name"
+          "description": "Current name",
+          "label": "Name"
         },
         "new": {
           "type": "string",
-          "description": "New name"
+          "description": "New name",
+          "label": "New name"
         }
       },
       "required": [
@@ -615,6 +692,8 @@
       "max_output": 8000,
       "show": true,
       "name": "finance_mp2",
+      "label": "MP2 calculator",
+      "help": "What Pag-IBIG MP2 savings grow to over 5 years.",
       "description": "Pag-IBIG MP2 calculator: what monthly and/or lump-sum MP2 savings grow to over 5 years (dividends compounded, or paid out yearly), at the last declared rate (7.12% for 2025) unless a rate is given. plan=<name> also puts the monthly MP2 savings into that plan as a monthly cost. Repeat its figures exactly.",
       "command": [
         "bridge",
@@ -644,19 +723,25 @@
       "parameters": {
         "monthly": {
           "type": "string",
-          "description": "Pesos a month (at least 500)"
+          "description": "Pesos a month (at least 500)",
+          "label": "Monthly savings",
+          "help": "At least 500"
         },
         "lump": {
           "type": "string",
-          "description": "One-time amount at the start"
+          "description": "One-time amount at the start",
+          "label": "One-time amount"
         },
         "years": {
           "type": "string",
-          "description": "Years, default 5"
+          "description": "Years, default 5",
+          "label": "Years"
         },
         "rate": {
           "type": "string",
-          "description": "Dividend % a year, only if the user gave one"
+          "description": "Dividend % a year, only if the user gave one",
+          "label": "Dividend % a year",
+          "help": "Default: the last declared rate"
         },
         "payout": {
           "type": "string",
@@ -664,15 +749,20 @@
             "compounded",
             "yearly"
           ],
-          "description": "yearly = dividends paid out each year"
+          "description": "yearly = dividends paid out each year",
+          "label": "Dividends",
+          "help": "Yearly pays them out instead of compounding"
         },
         "plan": {
           "type": "string",
-          "description": "Plan to add the monthly MP2 savings to, only if asked"
+          "description": "Plan to add the monthly MP2 savings to, only if asked",
+          "label": "Plan",
+          "help": "Only to add it to a plan"
         },
         "starting": {
           "type": "string",
-          "description": "First month in the plan"
+          "description": "First month in the plan",
+          "label": "Starting"
         }
       },
       "required": []
@@ -682,6 +772,8 @@
       "max_output": 8000,
       "show": true,
       "name": "finance_loan",
+      "label": "Loan calculator",
+      "help": "Monthly payment, total interest, fees and a yearly schedule.",
       "description": "Loan calculator: monthly payment, total interest, fee, share of take-home and a yearly schedule. type: sss (SSS salary loan, 8%, 24 months, 1% fee), mpl (Pag-IBIG multi-purpose loan, 10.5%, 12/24/36 months), housing (Pag-IBIG housing loan, promo 4.5%/5.75%, up to 30 years = 360 months), car or bank (give the rate; addon=yes for an add-on rate). plan=<name> adds the payment to that plan as a monthly cost for the loan's term. Repeat its figures exactly.",
       "command": [
         "bridge",
@@ -719,19 +811,24 @@
             "housing",
             "car",
             "bank"
-          ]
+          ],
+          "label": "Loan type"
         },
         "amount": {
           "type": "string",
-          "description": "Loan amount in pesos"
+          "description": "Loan amount in pesos",
+          "label": "Amount"
         },
         "months": {
           "type": "string",
-          "description": "Term in months (housing: years x 12)"
+          "description": "Term in months (housing: years x 12)",
+          "label": "Months"
         },
         "rate": {
           "type": "string",
-          "description": "% a year; needed for car/bank"
+          "description": "% a year; needed for car/bank",
+          "label": "Interest % a year",
+          "help": "Needed for car and bank loans"
         },
         "addon": {
           "type": "string",
@@ -739,23 +836,30 @@
             "yes",
             "no"
           ],
-          "description": "yes if the bank quotes an add-on rate"
+          "description": "yes if the bank quotes an add-on rate",
+          "label": "Add-on rate",
+          "help": "Yes if the bank quotes an add-on rate"
         },
         "plan": {
           "type": "string",
-          "description": "Plan to add the payments to, only if asked"
+          "description": "Plan to add the payments to, only if asked",
+          "label": "Plan",
+          "help": "Only to add it to a plan"
         },
         "starting": {
           "type": "string",
-          "description": "First payment month"
+          "description": "First payment month",
+          "label": "Starting"
         },
         "for": {
           "type": "string",
-          "description": "Only if one person pays it alone"
+          "description": "Only if one person pays it alone",
+          "label": "Whose"
         },
         "what": {
           "type": "string",
-          "description": "Name in the plan, e.g. 'Car loan'"
+          "description": "Name in the plan, e.g. 'Car loan'",
+          "label": "What"
         }
       },
       "required": [
@@ -765,6 +869,8 @@
     },
     {
       "name": "finance_plan_remove",
+      "label": "Remove plan items",
+      "help": "Take items out of a plan by name.",
       "description": "Take items out of a plan by name. The user sees its tables directly.",
       "command": [
         "bridge",
@@ -778,11 +884,13 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         },
         "items": {
           "type": "string",
-          "description": "Item names, '; '-separated; '2026-02 valentine' removes only that month's item"
+          "description": "Item names, '; '-separated; '2026-02 valentine' removes only that month's item",
+          "label": "Items"
         },
         "preview": {
           "type": "string",
@@ -790,7 +898,9 @@
             "yes",
             "no"
           ],
-          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'"
+          "description": "yes = show what would change (before vs after) WITHOUT saving. Use for 'what if…'",
+          "label": "Preview only",
+          "help": "Show what would change without saving"
         }
       },
       "required": [
@@ -803,6 +913,8 @@
     },
     {
       "name": "finance_plan_goals",
+      "label": "Add goals to a plan",
+      "help": "Add your Surplus savings goals that aren't in a plan yet.",
       "description": "Add the savings goals from Surplus that aren't in a plan yet (each as a one-off: what's still needed, in the goal's month, with its owner). Use this whenever the user wants their goals in a plan; don't add goals by hand. The user sees its tables directly.",
       "command": [
         "bridge",
@@ -812,7 +924,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         }
       },
       "required": [
@@ -824,6 +937,8 @@
     },
     {
       "name": "finance_plan_split",
+      "label": "Split shared costs",
+      "help": "Split a plan's shared costs equally, or in proportion to take-home.",
       "description": "How a plan splits shared costs between the couple: 'equal' (half each) or 'income' (in proportion to take-home). Shows the breakdown with each person's costs, set-aside and free money. Use for 'split it equally', 'equal contributions'.",
       "command": [
         "bridge",
@@ -834,14 +949,16 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name"
+          "description": "Plan name",
+          "label": "Name"
         },
         "how": {
           "type": "string",
           "enum": [
             "equal",
             "income"
-          ]
+          ],
+          "label": "How"
         }
       },
       "required": [
@@ -854,6 +971,8 @@
     },
     {
       "name": "finance_plan_aside",
+      "label": "Set-aside method",
+      "help": "Keep free money level across people, or save for each one-off separately.",
       "description": "How a plan's set-aside is planned. 'level': each person's free money kept as even as possible, bonuses go into the pot first, so no one is drained early. 'per-item': each one-off saved for in equal parts from the first month. The user sees its tables directly.",
       "command": [
         "bridge",
@@ -864,14 +983,16 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name"
+          "description": "Plan name",
+          "label": "Name"
         },
         "how": {
           "type": "string",
           "enum": [
             "level",
             "per-item"
-          ]
+          ],
+          "label": "How"
         }
       },
       "required": [
@@ -884,6 +1005,8 @@
     },
     {
       "name": "finance_plan_fit",
+      "label": "Fit a plan",
+      "help": "Level the set-aside and move flexible one-offs so everyone stays above a minimum.",
       "description": "Fit a plan to each person's money: levels the set-aside and moves flexible one-offs (savings goals, things for one person) to the earliest later month that keeps everyone above a minimum free amount; birthdays, holidays and bills stay. First run without apply (a preview), show it, ask, then run again with apply=yes. Use for 'he drains his money', 'move things to a better month', 'make it fit'.",
       "command": [
         "bridge",
@@ -902,15 +1025,20 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name"
+          "description": "Plan name",
+          "label": "Name"
         },
         "keep": {
           "type": "number",
-          "description": "Least free money each person keeps every month, if the user said one"
+          "description": "Least free money each person keeps every month, if the user said one",
+          "label": "Keep at least",
+          "help": "Minimum free money each person keeps a month"
         },
         "move": {
           "type": "string",
-          "description": "Only these items may move, '; '-separated, if the user named them"
+          "description": "Only these items may move, '; '-separated, if the user named them",
+          "label": "Only move these",
+          "help": "Separate several with ;"
         },
         "apply": {
           "type": "string",
@@ -918,7 +1046,9 @@
             "yes",
             "no"
           ],
-          "description": "yes only after the user agreed to the preview"
+          "description": "yes only after the user agreed to the preview",
+          "label": "Apply",
+          "help": "Yes once you've checked the preview"
         }
       },
       "required": [
@@ -930,6 +1060,8 @@
     },
     {
       "name": "finance_plan_delete",
+      "label": "Delete a plan",
+      "help": "Delete a whole plan. You confirm on the desktop.",
       "description": "Delete a whole plan (user confirms on the desktop).",
       "command": [
         "bridge",
@@ -939,7 +1071,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Plan name, e.g. '2027 Family Plan'"
+          "description": "Plan name, e.g. '2027 Family Plan'",
+          "label": "Name"
         }
       },
       "required": [
@@ -949,6 +1082,8 @@
     },
     {
       "name": "finance_set_income",
+      "label": "Change saved pay",
+      "help": "Change real pay saved in Surplus, one figure at a time.",
       "description": "Change the user's REAL pay saved in Surplus, one figure per call. Only when the user says to change their actual pay and gives the amount. Never for plans, splits or breakdowns (plans use finance_plan_pay).",
       "command": [
         "bridge",
@@ -960,7 +1095,8 @@
       "parameters": {
         "who": {
           "type": "string",
-          "description": "Name, or me/partner"
+          "description": "Name, or me/partner",
+          "label": "Who"
         },
         "field": {
           "type": "string",
@@ -972,11 +1108,14 @@
             "freelance",
             "freelance-expenses"
           ],
-          "description": "salary/allowance/freelance per month; bonus/other per year"
+          "description": "salary/allowance/freelance per month; bonus/other per year",
+          "label": "What to change",
+          "help": "Salary, allowance or freelance a month; bonus or other a year"
         },
         "amount": {
           "type": "number",
-          "description": "Pesos"
+          "description": "Pesos",
+          "label": "Amount"
         }
       },
       "required": [

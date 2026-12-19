@@ -476,58 +476,8 @@ if command -v kpackagetool6 >/dev/null 2>&1; then
   echo "Installed desktop tiles: Jarvis Agenda, Jarvis PC Health (right-click desktop > Add Widgets)"
 fi
 
-# App launcher entry
-mkdir -p "$HOME/.local/share/applications"
-rm -f "$HOME/.local/share/applications/assistant.desktop"
-# the desktop app: its own window when a Python with Qt WebEngine is found (the system's, or the Adobo suite's),
-# otherwise it opens in the browser
-cat > "$HOME/.local/bin/jarvis-app" <<EOF
-#!/usr/bin/env bash
-# jarvis-app: Jarvis as a desktop app (chat + every tool as a form). --browser opens it in the browser.
-for py in python3 "$PROJECTS_DIR/Adobo-Suite/.venv/bin/python"; do
-  if command -v "\$py" >/dev/null 2>&1 && "\$py" -c "import PySide6.QtWebEngineWidgets" 2>/dev/null; then
-    exec "\$py" "$REPO/app/jarvis_app.py" "\$@"
-  fi
-done
-exec python3 "$REPO/app/jarvis_app.py" "\$@"
-EOF
-chmod 755 "$HOME/.local/bin/jarvis-app"
-mkdir -p "$HOME/.local/share/icons/hicolor/scalable/apps"
-cp "$REPO/app/static/jarvis.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/jarvis-app.svg"
-cat > "$HOME/.local/share/applications/jarvis-app.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Jarvis
-Comment=Chat with Jarvis and Elmer, and run every tool as a form
-Exec=$HOME/.local/bin/jarvis-app
-Icon=jarvis-app
-Terminal=false
-Categories=Utility;
-StartupWMClass=jarvis-app
-EOF
-update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
-cat > "$HOME/.local/share/applications/jarvis.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Jarvis (terminal)
-Comment=Local AI assistant in a terminal
-Exec=konsole --hide-menubar -e $HOME/.local/bin/ai
-Icon=internet-chat
-Terminal=false
-Categories=Utility;
-EOF
-# one click in the app menu: frees the GPU for games, or brings Jarvis back
-cat > "$HOME/.local/share/applications/jarvis-toggle.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=AI On/Off
-Comment=Turn all the AI (Jarvis, Elmer, Gisa) off to free the GPU for games, or back on
-Exec=$HOME/.local/bin/ai-power all toggle --notify
-Icon=system-shutdown
-Terminal=false
-Categories=Utility;
-Keywords=game;gpu;stop;start;
-EOF
+# App menu: Jarvis (the desktop app), Jarvis (terminal), AI On/Off, and the jarvis-app command
+PROJECTS_DIR="$PROJECTS_DIR" bash "$REPO/make-shortcuts.sh"
 
 # 7. Check
 step "Checking everything"

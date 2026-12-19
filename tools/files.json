@@ -29,6 +29,8 @@
   "tools": [
     {
       "name": "files_search",
+      "label": "Find files",
+      "help": "Search your notes, documents and project files by name or content.",
       "description": "Find the user's files by name or content (notes, documents, project files). Returns full paths, newest first.",
       "command": [
         "bridge",
@@ -38,7 +40,8 @@
       "parameters": {
         "query": {
           "type": "string",
-          "description": "A few keywords, e.g. 'bus dispatching'"
+          "description": "A few keywords, e.g. 'bus dispatching'",
+          "label": "Search for"
         }
       },
       "required": [
@@ -50,6 +53,8 @@
     },
     {
       "name": "files_read",
+      "label": "Read a file",
+      "help": "Show a text file's contents, a part at a time.",
       "description": "Read a file's text (Markdown, text, CSV …) by its full path, in parts of ~6000 characters. Read it yourself; never ask the user to paste a file.",
       "command": [
         "bridge",
@@ -60,12 +65,14 @@
       "parameters": {
         "path": {
           "type": "string",
-          "description": "Full path from files_search or files_list, or a path the user gave"
+          "description": "Full path from files_search or files_list, or a path the user gave",
+          "label": "Path"
         },
         "part": {
           "type": "string",
           "description": "Which part, when the file says there is more",
-          "default": "1"
+          "default": "1",
+          "label": "Part"
         }
       },
       "required": [
@@ -76,6 +83,8 @@
     },
     {
       "name": "files_list",
+      "label": "List a folder",
+      "help": "See what's inside a folder.",
       "description": "List what's in a folder.",
       "command": [
         "bridge",
@@ -85,7 +94,8 @@
       "parameters": {
         "path": {
           "type": "string",
-          "description": "Full folder path"
+          "description": "Full folder path",
+          "label": "Path"
         }
       },
       "required": [
@@ -95,6 +105,8 @@
     },
     {
       "name": "files_save_draft",
+      "label": "Save a draft",
+      "help": "Save Markdown as a new note in your drafts folder. Never overwrites.",
       "description": "Save a draft you wrote (Markdown) as a new note in the user's drafts folder. Never overwrites. Say where it was saved.",
       "command": [
         "bridge",
@@ -105,11 +117,13 @@
       "parameters": {
         "title": {
           "type": "string",
-          "description": "Short title, becomes the file name"
+          "description": "Short title, becomes the file name",
+          "label": "Title"
         },
         "text": {
           "type": "string",
-          "description": "The full draft in Markdown"
+          "description": "The full draft in Markdown",
+          "label": "Text"
         }
       },
       "required": [
@@ -119,6 +133,8 @@
     },
     {
       "name": "files_roots",
+      "label": "Readable folders",
+      "help": "Which folders Jarvis may read, and where drafts go.",
       "description": "Which folders you may read, and where drafts are saved.",
       "command": [
         "bridge",

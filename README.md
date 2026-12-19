@@ -56,7 +56,7 @@ Cloud assistants need your calendar, your money and your habits on someone else'
 - **Allowlist-only internet.** By default the containers can reach only the model registry, GitHub, Discord and Google's APIs. Edit `docker/proxy/allowlist.txt`; changes apply at once. `docker logs -f jarvis-proxy` shows what was allowed and what was blocked.
 - **Small view of your PC.** The assistant container sees its own data folders, your projects folder (read-only) and the bridge socket. Nothing else.
 - **Files and web.** The file tools only read the folders listed in `~/.config/assistant/files.json`, skip hidden and secret-looking files, and back up every change they make. Web search runs on the PC and refuses addresses on the PC or your home network.
-- **Desktop app.** It listens on 127.0.0.1 only, on a random port, and every request must carry a secret generated at launch.
+- **Desktop app.** It listens on 127.0.0.1 only (port 8788, or a free one), and every request must carry a secret generated at launch.
 
 ### Small model, small context
 
@@ -149,6 +149,19 @@ jarvis off        # one persona only (also: elmer off)
 ```
 
 [CHEATSHEET.md](CHEATSHEET.md) lists every command. [TOOLS.md](TOOLS.md) lists every tool the AI can call.
+
+## Run as an app
+
+`./install.sh` puts **Jarvis** in the app menu (search for it, or pin it to the taskbar). It opens in its own window with its own icon, not a browser tab. To add or fix only the menu entries, run `./make-shortcuts.sh` (`--remove` takes them away).
+
+- One at a time: opening Jarvis again brings the open window to the front.
+- The window remembers its size, place, zoom and light or dark.
+- Closing the window stops the app's small local server. The containers keep running; use the power button or `ai off` for those.
+- `jarvis-app --serve` runs only the server. A window opened while it runs uses it and leaves it running.
+- Without PySide6 and Qt WebEngine (`sudo pacman -S pyside6 qt6-webengine`) it opens in the browser.
+- Keys: Ctrl+R reload, Alt+Left/Right back and forward, Ctrl+= / Ctrl+- / Ctrl+0 zoom.
+
+On Windows, `make-shortcuts.ps1` adds a Start menu shortcut (it needs a Python with PySide6, and a way to reach Jarvis through `JARVIS_AI_CMD`).
 
 ## Configuration
 
@@ -252,6 +265,7 @@ tools/              the tool definitions the model may call
 personas/           extra personas (Elmer)
 systemd/            the bridge service and timers
 widgets/            KDE Plasma widgets: Jarvis Agenda, Jarvis PC Health
+make-shortcuts.sh   the app menu entries (make-shortcuts.ps1: the Windows Start menu)
 ```
 
 ## License

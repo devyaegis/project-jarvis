@@ -49,6 +49,8 @@
   "tools": [
     {
       "name": "library_search",
+      "label": "Search library",
+      "help": "Search everything you've gathered (clippings, PDFs, documents, saved pages) by words and meaning.",
       "description": "Search the user's research library (everything they gathered: clippings, PDFs, docs, saved pages) by words and meaning. Returns documents with #ids and the best passage. This is where research starts.",
       "command": [
         "bridge",
@@ -58,7 +60,8 @@
       "parameters": {
         "query": {
           "type": "string",
-          "description": "What you're looking for, in a sentence or keywords"
+          "description": "What you're looking for, in a sentence or keywords",
+          "label": "Search for"
         }
       },
       "required": [
@@ -70,6 +73,8 @@
     },
     {
       "name": "library_read",
+      "label": "Read a document",
+      "help": "Show a library document's text by its number from a search.",
       "description": "Read a library document by its #id from library_search, in parts of ~6000 characters (PDFs included).",
       "command": [
         "bridge",
@@ -80,12 +85,14 @@
       "parameters": {
         "doc": {
           "type": "string",
-          "description": "The #id number, e.g. 12"
+          "description": "The #id number, e.g. 12",
+          "label": "Document number"
         },
         "part": {
           "type": "string",
           "description": "Which part, when it says there is more",
-          "default": "1"
+          "default": "1",
+          "label": "Part"
         }
       },
       "required": [
@@ -96,6 +103,8 @@
     },
     {
       "name": "library_ocr",
+      "label": "Make a scan searchable",
+      "help": "Recognise the text of a scanned PDF in the background.",
       "description": "Recognise the text of a scanned PDF in the library (it said 'no readable text'), using Pagbabasa, in the background; it becomes searchable when done.",
       "command": [
         "bridge",
@@ -105,7 +114,8 @@
       "parameters": {
         "doc": {
           "type": "string",
-          "description": "The document's #id number"
+          "description": "The document's #id number",
+          "label": "Document number"
         }
       },
       "required": [
@@ -115,6 +125,8 @@
     },
     {
       "name": "library_add",
+      "label": "Save a link",
+      "help": "Save a web page as a note, or download a PDF, Word or Excel file, into your library.",
       "description": "Save a link the user gives into their library: a web page becomes a note (Library/Web); a PDF, Word or Excel link is downloaded into Library. Then it's indexed.",
       "command": [
         "bridge",
@@ -124,7 +136,9 @@
       "parameters": {
         "url": {
           "type": "string",
-          "description": "A full https:// link from the user"
+          "description": "A full https:// link from the user",
+          "label": "Link",
+          "help": "A full https:// address"
         }
       },
       "required": [
@@ -134,6 +148,8 @@
     },
     {
       "name": "library_add_download",
+      "label": "Add a download",
+      "help": "Copy the newest (or a named) file from Downloads into your library.",
       "description": "Add a file the user downloaded: copies the newest PDF/document in ~/Downloads (or the one whose name matches) into the library and indexes it. Use for 'add the PDF I just downloaded'.",
       "command": [
         "bridge",
@@ -145,7 +161,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Part of the file name, if the user named it; leave empty for the newest"
+          "description": "Part of the file name, if the user named it; leave empty for the newest",
+          "label": "Name"
         }
       },
       "required": [],
@@ -153,6 +170,8 @@
     },
     {
       "name": "library_add_site",
+      "label": "Save a website",
+      "help": "Save up to N pages of one website into your library, in the background.",
       "description": "Save up to N pages (and PDFs) of one website the user names into their library, in the background (about a second per page; follows the site's robots.txt, stays on that site and below the given address). Only when the user asks to collect a site.",
       "command": [
         "bridge",
@@ -163,12 +182,14 @@
       "parameters": {
         "url": {
           "type": "string",
-          "description": "The site or section, e.g. https://vendor.com/products/"
+          "description": "The site or section, e.g. https://vendor.com/products/",
+          "label": "Link"
         },
         "max": {
           "type": "string",
           "description": "How many pages at most (default 50, up to 500)",
-          "default": "50"
+          "default": "50",
+          "label": "Pages at most"
         }
       },
       "required": [
@@ -178,6 +199,8 @@
     },
     {
       "name": "library_status",
+      "label": "Library status",
+      "help": "Documents, folders indexed and the latest additions.",
       "description": "What's in the library: documents, folders indexed, latest additions.",
       "command": [
         "bridge",

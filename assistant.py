@@ -224,6 +224,8 @@ class CommandTool:
     def __init__(self, spec, source, group):
         self.name = spec["name"]
         self.description = spec["description"]
+        self.label = spec.get("label", "")     # what people read in the app (the model only sees name/description)
+        self.help = spec.get("help", "")
         self.command = spec["command"]
         self.params = spec.get("parameters", {})
         self.required = spec.get("required", [])
@@ -238,7 +240,7 @@ class CommandTool:
         self.group = group
 
     def schema(self):
-        props = {k: {kk: vv for kk, vv in v.items() if kk != "default"} for k, v in self.params.items()}
+        props = {k: {kk: vv for kk, vv in v.items() if kk not in ("default", "label", "help")} for k, v in self.params.items()}
         return {"type": "function", "function": {
             "name": self.name, "description": self.description,
             "parameters": {"type": "object", "properties": props, "required": self.required}}}
@@ -1117,6 +1119,7 @@ def tools_json(box):
     for t in box.tools.values():
         f = t.schema()["function"]
         tools.append({"name": t.name, "group": t.group, "description": f.get("description", ""),
+                      "label": getattr(t, "label", ""), "help": getattr(t, "help", ""),
                       "params": getattr(t, "params", None) or f.get("parameters", {}).get("properties", {}),
                       "required": f.get("parameters", {}).get("required", []), "show": bool(getattr(t, "show", False))})
     print(json.dumps({"groups": groups, "tools": tools}, ensure_ascii=False))

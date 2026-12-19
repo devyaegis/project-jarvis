@@ -99,6 +99,8 @@
   "tools": [
     {
       "name": "finance_summary",
+      "label": "This month at a glance",
+      "help": "This month's spending, budget and goals.",
       "description": "This month's money at a glance: spent vs budget, what's left per day, biggest and over-budget items, savings goals. Use for 'how am I doing with money', 'how much can I still spend'.",
       "command": [
         "bridge",
@@ -110,7 +112,8 @@
       "parameters": {
         "month": {
           "type": "string",
-          "description": "YYYY-MM, only for a month other than this one"
+          "description": "YYYY-MM, only for a month other than this one",
+          "label": "Month"
         }
       },
       "timeout": 40,
@@ -118,6 +121,8 @@
     },
     {
       "name": "finance_review",
+      "label": "Full money review",
+      "help": "Balances, net worth, spending, health checks and next steps.",
       "description": "Full financial review with what to do next, from Surplus' own figures: balances (from the latest bank statements), net worth and its change, spending vs budget for the last 3 months and items that keep going over, statement spending not logged yet, Surplus' health checks (emergency fund, debt, spending share, savings rate), goals, and the next steps in order with peso amounts. Changes nothing. Use for 'review my finances', 'how are we doing overall', 'what should we do next', 'give me a rundown', or after new statements came in. Repeat it as given, in order; don't add your own numbers or advice.",
       "command": [
         "bridge",
@@ -131,6 +136,8 @@
     },
     {
       "name": "finance_income",
+      "label": "Income and take-home",
+      "help": "Each person's pay in Surplus: deductions, tax and take-home.",
       "description": "Income per person from Surplus, with SSS, PhilHealth, Pag-IBIG, income tax and take-home pay worked out by Surplus' own tax rules, plus the regular payslip, freelance tax to set aside, and what's left after budgeted spending. Use for income, salary, after-tax, net or take-home questions about the pay saved in Surplus (other or what-if pay: finance_tax); never estimate taxes yourself.",
       "command": [
         "bridge",
@@ -141,6 +148,8 @@
     },
     {
       "name": "finance_tax",
+      "label": "Tax & take-home calculator",
+      "help": "Payslip, deductions, tax and take-home for any pay, saved or not. Turn on Compare to see everyone side by side.",
       "description": "Tax and take-home calculator (Philippine rules, the same as Surplus'): monthly payslip with SSS, PhilHealth, Pag-IBIG, withholding tax and net pay, the 13th month and bonuses (₱90,000 tax-free), and the whole year. For ANY pay that isn't saved in Surplus: 'what if I earned 42000', a job offer, 'how much is my net'. who=<name> starts from that person's Surplus pay and changes only the figures given (a new salary brings a 13th month equal to it). compare=yes puts it side by side with everyone's current pay (a table: now vs what-if, and the partner): use it for 'compare', 'side by side', 'both of us'. Saves nothing. Repeat its figures exactly; never calculate tax yourself.",
       "command": [
         "bridge",
@@ -179,31 +188,45 @@
       "parameters": {
         "who": {
           "type": "string",
-          "description": "A name, or me/partner, to start from their Surplus pay. Leave out for someone not in Surplus"
+          "description": "A name, or me/partner, to start from their Surplus pay. Leave out for someone not in Surplus",
+          "label": "Who",
+          "help": "A name, or me/partner, to start from their Surplus pay. Leave empty for someone else."
         },
         "salary": {
           "type": "string",
-          "description": "Monthly BASIC salary, digits only (42000)"
+          "description": "Monthly BASIC salary, digits only (42000)",
+          "label": "Basic salary a month",
+          "help": "e.g. 42000"
         },
         "allowance": {
           "type": "string",
-          "description": "Monthly NON-taxable allowances (de minimis, e.g. rice, transport), digits only"
+          "description": "Monthly NON-taxable allowances (de minimis, e.g. rice, transport), digits only",
+          "label": "Non-taxable allowance a month",
+          "help": "De minimis, e.g. rice or transport"
         },
         "taxable_allowance": {
           "type": "string",
-          "description": "Monthly allowances the user says are taxable, digits only"
+          "description": "Monthly allowances the user says are taxable, digits only",
+          "label": "Taxable allowance a month",
+          "help": "Allowances counted as taxable income"
         },
         "thirteenth": {
           "type": "string",
-          "description": "13th month for the year, only if the user gave it (default one month's basic)"
+          "description": "13th month for the year, only if the user gave it (default one month's basic)",
+          "label": "13th month",
+          "help": "Default: one month's basic"
         },
         "bonus": {
           "type": "string",
-          "description": "Other bonuses a year (not the 13th month), digits only"
+          "description": "Other bonuses a year (not the 13th month), digits only",
+          "label": "Other bonuses a year",
+          "help": "Not counting the 13th month"
         },
         "freelance": {
           "type": "string",
-          "description": "Monthly freelance/side income, gross"
+          "description": "Monthly freelance/side income, gross",
+          "label": "Freelance a month",
+          "help": "Side income, before tax"
         },
         "type": {
           "type": "string",
@@ -214,7 +237,9 @@
             "ofw",
             "kasambahay"
           ],
-          "description": "Only if the user said; default employed"
+          "description": "Only if the user said; default employed",
+          "label": "Work type",
+          "help": "Default: employed"
         },
         "minimum_wage": {
           "type": "string",
@@ -222,7 +247,8 @@
             "yes",
             "no"
           ],
-          "description": "yes only for a minimum wage earner"
+          "description": "yes only for a minimum wage earner",
+          "label": "Minimum wage earner"
         },
         "compare": {
           "type": "string",
@@ -230,7 +256,9 @@
             "yes",
             "no"
           ],
-          "description": "yes = side-by-side table with everyone's pay in Surplus"
+          "description": "yes = side-by-side table with everyone's pay in Surplus",
+          "label": "Compare",
+          "help": "Show everyone in Surplus side by side"
         }
       },
       "timeout": 40,
@@ -239,6 +267,8 @@
     },
     {
       "name": "finance_13th",
+      "label": "13th month calculator",
+      "help": "Basic pay earned in the year ÷ 12, prorated for a mid-year start or exit, raises and unpaid days.",
       "description": "13th month calculator (PD 851): total basic salary earned in a calendar year ÷ 12, prorated for a start or end mid-year, salary changes during the year, and unpaid absences; plus how much is tax-free. Use for 'how much is my 13th month', 'prorated 13th month', 'I started in March', 'if I resign in August', 'raise in July'. Saves nothing; repeat its figures exactly.",
       "command": [
         "bridge",
@@ -274,31 +304,42 @@
       "parameters": {
         "who": {
           "type": "string",
-          "description": "A name, or me/partner, to use their Surplus salary"
+          "description": "A name, or me/partner, to use their Surplus salary",
+          "label": "Who"
         },
         "salary": {
           "type": "string",
-          "description": "Monthly basic salary at the start of the year (or at hiring), digits only"
+          "description": "Monthly basic salary at the start of the year (or at hiring), digits only",
+          "label": "Basic salary a month",
+          "help": "At the start of the year, or when hired"
         },
         "year": {
           "type": "string",
-          "description": "Calendar year, e.g. 2027 (default: the year of start/end, else this year)"
+          "description": "Calendar year, e.g. 2027 (default: the year of start/end, else this year)",
+          "label": "Year"
         },
         "start": {
           "type": "string",
-          "description": "First day of work if it was during the year: 2027-03-16 (or 2027-03)"
+          "description": "First day of work if it was during the year: 2027-03-16 (or 2027-03)",
+          "label": "Started work",
+          "help": "Only if during the year, e.g. 2027-03-16"
         },
         "end": {
           "type": "string",
-          "description": "Last day of work if leaving during the year: 2027-08-15 (a month alone = its last day)"
+          "description": "Last day of work if leaving during the year: 2027-08-15 (a month alone = its last day)",
+          "label": "Left work",
+          "help": "Only if during the year, e.g. 2027-08-15"
         },
         "raise": {
           "type": "string",
-          "description": "Salary changes during the year: '42000 from 2027-07' ('; ' between several)"
+          "description": "Salary changes during the year: '42000 from 2027-07' ('; ' between several)",
+          "label": "Raises",
+          "help": "e.g. 42000 from 2027-07; separate several with ;"
         },
         "unpaid": {
           "type": "string",
-          "description": "Unpaid absence days in the year"
+          "description": "Unpaid absence days in the year",
+          "label": "Unpaid days"
         },
         "days": {
           "type": "string",
@@ -306,11 +347,15 @@
             "261",
             "313"
           ],
-          "description": "Workdays a year for the daily rate: 261 (5-day week, default) or 313 (6-day)"
+          "description": "Workdays a year for the daily rate: 261 (5-day week, default) or 313 (6-day)",
+          "label": "Workdays a year",
+          "help": "261 for a 5-day week, 313 for 6 days"
         },
         "bonus": {
           "type": "string",
-          "description": "Other bonuses that year, to work out the ₱90,000 tax-free room"
+          "description": "Other bonuses that year, to work out the ₱90,000 tax-free room",
+          "label": "Other bonuses that year",
+          "help": "Used for the ₱90,000 tax-free limit"
         }
       },
       "timeout": 40,
@@ -319,6 +364,8 @@
     },
     {
       "name": "finance_house",
+      "label": "House: income needed",
+      "help": "Works back from a price and an age or year: cash needed, loan payment, income needed and the gap from today.",
       "description": "House affordability, worked BACKWARDS from a price and a year or age: cash needed (down payment + buying costs), the bank loan payment, the household gross income a bank needs and the income to live comfortably with it, the monthly saving to get the cash, the gap from today's pay in Surplus, and what a cheaper house, bigger down payment or longer loan changes. Use for 'how much do I need to earn to buy a 20M house by 40', 'can we afford a house worth X in Y'. 'Early 40s' = age 41; 'by 40' = age 40. Saves nothing; repeat its figures exactly.",
       "command": [
         "bridge",
@@ -349,35 +396,51 @@
       "parameters": {
         "price": {
           "type": "string",
-          "description": "House price in pesos, digits only (20000000)"
+          "description": "House price in pesos, digits only (20000000)",
+          "label": "House price",
+          "help": "e.g. 20000000"
         },
         "by": {
           "type": "string",
-          "description": "Year to buy (2037). Give this or age"
+          "description": "Year to buy (2037). Give this or age",
+          "label": "Buy by (year)",
+          "help": "Give this or an age"
         },
         "age": {
           "type": "string",
-          "description": "Age at purchase, e.g. 41 (uses the age in Surplus). Give this or by"
+          "description": "Age at purchase, e.g. 41 (uses the age in Surplus). Give this or by",
+          "label": "Age when buying",
+          "help": "Give this or a year"
         },
         "who": {
           "type": "string",
-          "description": "Whose age: a name or me/partner (default me)"
+          "description": "Whose age: a name or me/partner (default me)",
+          "label": "Whose age",
+          "help": "Default: me"
         },
         "down": {
           "type": "string",
-          "description": "Down payment %, only if the user said (default 20)"
+          "description": "Down payment %, only if the user said (default 20)",
+          "label": "Down payment %",
+          "help": "Default 20"
         },
         "rate": {
           "type": "string",
-          "description": "Loan interest % a year, only if the user said (default 7)"
+          "description": "Loan interest % a year, only if the user said (default 7)",
+          "label": "Interest % a year",
+          "help": "Default 7"
         },
         "years": {
           "type": "string",
-          "description": "Loan years, only if the user said (default 20)"
+          "description": "Loan years, only if the user said (default 20)",
+          "label": "Loan years",
+          "help": "Default 20"
         },
         "growth": {
           "type": "string",
-          "description": "House price growth % a year, only if the user asked (default 0 = price as given)"
+          "description": "House price growth % a year, only if the user asked (default 0 = price as given)",
+          "label": "Price growth % a year",
+          "help": "Default 0: the price as given"
         }
       },
       "required": [
@@ -389,6 +452,8 @@
     },
     {
       "name": "finance_payslips",
+      "label": "Payslips",
+      "help": "Actual pay from uploaded payslips, compared with what Surplus expects.",
       "description": "ACTUAL pay from the payslips the user uploaded (Discord or the Payslips folder): take-home per month vs what Surplus expects, why they differ (overtime, absences, loans, tax), missing or unconfirmed payslips, and tax withheld this year. Use for 'did I get paid right', 'my last payslip', 'actual income', 'how much tax was withheld'. If it says the salary in Surplus is off, ask the user; only if they say yes, call finance_payslip_salary.",
       "command": [
         "bridge",
@@ -403,11 +468,13 @@
       "parameters": {
         "month": {
           "type": "string",
-          "description": "YYYY-MM, only for one month"
+          "description": "YYYY-MM, only for one month",
+          "label": "Month"
         },
         "who": {
           "type": "string",
-          "description": "A name, or me/partner, only for one person"
+          "description": "A name, or me/partner, only for one person",
+          "label": "Who"
         }
       },
       "timeout": 40,
@@ -415,6 +482,8 @@
     },
     {
       "name": "finance_payslip_salary",
+      "label": "Update salary from payslip",
+      "help": "Set someone's basic salary in Surplus to their latest payslip. You confirm on the desktop.",
       "description": "Set someone's basic salary in Surplus to what their latest payslip shows. Only after finance_payslips flagged a difference AND the user said yes. Takes no amount: it comes from the payslip. The user confirms on the desktop.",
       "command": [
         "bridge",
@@ -424,7 +493,8 @@
       "parameters": {
         "who": {
           "type": "string",
-          "description": "A name, or me/partner"
+          "description": "A name, or me/partner",
+          "label": "Who"
         }
       },
       "required": [
@@ -434,6 +504,8 @@
     },
     {
       "name": "finance_statements",
+      "label": "Bank statements",
+      "help": "Balances, money in and out, and spending from uploaded bank and e-wallet statements.",
       "description": "Bank and e-wallet STATEMENTS the user uploaded (GCash, Maya, Maribank, GoTyme, any bank; Discord, /statement or the Statements folder): each account's latest balance, money in and out, spending on the statement that wasn't logged yet (waiting for review), transfers and pay. Use for 'what's my GCash balance', 'what did my bank statement show', 'did I miss logging anything', 'what's left in my account'. Read-only: adding the unlogged spending is done in Discord or Surplus. Never ask for statement passwords: they are saved on the PC with 'node passwords.js add'.",
       "command": [
         "bridge",
@@ -445,7 +517,8 @@
       "parameters": {
         "month": {
           "type": "string",
-          "description": "YYYY-MM, only for one month"
+          "description": "YYYY-MM, only for one month",
+          "label": "Month"
         }
       },
       "timeout": 40,
@@ -453,6 +526,8 @@
     },
     {
       "name": "finance_spending",
+      "label": "Spending vs budget",
+      "help": "Spending per budget item for a month, or for one item or type.",
       "description": "Spending per budget item for a month, optionally only one item or type (e.g. food, transport, essential, lifestyle).",
       "command": [
         "bridge",
@@ -467,11 +542,13 @@
       "parameters": {
         "month": {
           "type": "string",
-          "description": "YYYY-MM, only for a month other than this one"
+          "description": "YYYY-MM, only for a month other than this one",
+          "label": "Month"
         },
         "category": {
           "type": "string",
-          "description": "A budget item name or type, e.g. food"
+          "description": "A budget item name or type, e.g. food",
+          "label": "Item or type"
         }
       },
       "timeout": 40,
@@ -479,6 +556,8 @@
     },
     {
       "name": "finance_goals",
+      "label": "Savings goals",
+      "help": "Saved vs target for each goal, whether it's on track, and what it needs a month.",
       "description": "Savings goals: saved vs target, whether each is on track, and how much per month each needs.",
       "command": [
         "bridge",
@@ -489,6 +568,8 @@
     },
     {
       "name": "finance_recent",
+      "label": "Recent spending",
+      "help": "The latest spending entries.",
       "description": "The most recent spending entries.",
       "command": [
         "bridge",
@@ -499,6 +580,8 @@
     },
     {
       "name": "finance_add_expense",
+      "label": "Log spending",
+      "help": "Record something you spent. Surplus files it under the right budget item.",
       "description": "Log money the user spent WITH an amount they said, e.g. 'spent 250 on lunch'. Surplus files it under the right budget item. Never guess or make up an amount: if the user didn't say one, use finance_paid instead.",
       "command": [
         "bridge",
@@ -517,19 +600,26 @@
       "parameters": {
         "amount": {
           "type": "number",
-          "description": "Amount in pesos, e.g. 250"
+          "description": "Amount in pesos, e.g. 250",
+          "label": "Amount",
+          "help": "e.g. 250"
         },
         "item": {
           "type": "string",
-          "description": "Budget item if known, e.g. food, transport"
+          "description": "Budget item if known, e.g. food, transport",
+          "label": "Budget item",
+          "help": "e.g. food, transport"
         },
         "note": {
           "type": "string",
-          "description": "What it was, e.g. 'lunch with Ana'"
+          "description": "What it was, e.g. 'lunch with Ana'",
+          "label": "Note",
+          "help": "e.g. lunch with Ana"
         },
         "date": {
           "type": "string",
-          "description": "YYYY-MM-DD if not today"
+          "description": "YYYY-MM-DD if not today",
+          "label": "Date"
         }
       },
       "required": [
@@ -539,6 +629,8 @@
     },
     {
       "name": "finance_paid",
+      "label": "Mark bills paid",
+      "help": "Log budget items as paid at their budgeted amount, e.g. utilities or rent.",
       "description": "Log budget items as paid at their BUDGETED amount, when the user paid bills or items without saying an amount, e.g. 'I paid all the utilities', 'paid rent and Netflix', 'all bills are paid'. Logs only what's still unpaid of each item's budget this month, so nothing is counted twice. Show the user exactly what it logged.",
       "command": [
         "bridge",
@@ -554,11 +646,14 @@
       "parameters": {
         "what": {
           "type": "string",
-          "description": "Item names and/or groups, comma-separated, in the user's words: 'utilities', 'rent, Netflix', 'subscriptions', 'insurance', 'bills' (all essentials), 'all'"
+          "description": "Item names and/or groups, comma-separated, in the user's words: 'utilities', 'rent, Netflix', 'subscriptions', 'insurance', 'bills' (all essentials), 'all'",
+          "label": "Items or groups",
+          "help": "e.g. utilities, or rent, Netflix"
         },
         "date": {
           "type": "string",
-          "description": "YYYY-MM-DD if not today (the month it counts for)"
+          "description": "YYYY-MM-DD if not today (the month it counts for)",
+          "label": "Date"
         },
         "preview": {
           "type": "string",
@@ -566,7 +661,8 @@
             "yes",
             "no"
           ],
-          "description": "'yes' to only show what would be logged"
+          "description": "'yes' to only show what would be logged",
+          "label": "Preview only"
         }
       },
       "required": [
@@ -576,6 +672,8 @@
     },
     {
       "name": "finance_undo",
+      "label": "Undo last spending",
+      "help": "Remove the spending Jarvis logged last. You confirm on the desktop.",
       "description": "Remove the spending Jarvis logged last (one finance_add_expense or one finance_paid), e.g. when the user says it was wrong. The user confirms on the desktop.",
       "command": [
         "bridge",
@@ -586,6 +684,8 @@
     },
     {
       "name": "finance_export",
+      "label": "Export to Excel or CSV",
+      "help": "Save spending, statements, payslips, budget or a plan as a file you can open.",
       "description": "Save data as a file the user can open: Excel (.xlsx, default) or CSV. what: spending (every entry plus by item and month), statements, payslips, accounts (balances and net worth check-ins), budget, all (all of those), plan (a saved plan's breakdown; plan=<name>, or every plan), compare (plan=A with=B), backup (the whole Surplus data as JSON). Period: month, year, or from/to (default: this year). charts=yes also saves the matching charts. Tell the user the file path it prints.",
       "command": [
         "bridge",
@@ -629,45 +729,54 @@
             "plan",
             "compare",
             "backup"
-          ]
+          ],
+          "label": "What"
         },
         "month": {
           "type": "string",
-          "description": "YYYY-MM"
+          "description": "YYYY-MM",
+          "label": "Month"
         },
         "year": {
           "type": "string",
-          "description": "YYYY"
+          "description": "YYYY",
+          "label": "Year"
         },
         "from": {
           "type": "string",
-          "description": "YYYY-MM"
+          "description": "YYYY-MM",
+          "label": "From"
         },
         "to": {
           "type": "string",
-          "description": "YYYY-MM"
+          "description": "YYYY-MM",
+          "label": "To"
         },
         "format": {
           "type": "string",
           "enum": [
             "xlsx",
             "csv"
-          ]
+          ],
+          "label": "Format"
         },
         "plan": {
           "type": "string",
-          "description": "Plan name (plan, compare)"
+          "description": "Plan name (plan, compare)",
+          "label": "Plan"
         },
         "with": {
           "type": "string",
-          "description": "Second plan (compare)"
+          "description": "Second plan (compare)",
+          "label": "Compare with"
         },
         "charts": {
           "type": "string",
           "enum": [
             "yes",
             "no"
-          ]
+          ],
+          "label": "Include charts"
         }
       },
       "required": [
@@ -678,6 +787,8 @@
     },
     {
       "name": "finance_chart",
+      "label": "Chart",
+      "help": "Make a chart: spending by item, monthly trend, net worth or income.",
       "description": "Make a chart image: spending (by budget item vs budget, one month), trend (spending each month vs budget, default last 12 months), networth (net worth over time from check-ins), income (take-home from payslips by month). Plans have their own images (finance_plan_breakdown, finance_plan_compare). Give the image path it prints.",
       "command": [
         "bridge",
@@ -704,23 +815,28 @@
             "trend",
             "networth",
             "income"
-          ]
+          ],
+          "label": "Chart"
         },
         "month": {
           "type": "string",
-          "description": "YYYY-MM"
+          "description": "YYYY-MM",
+          "label": "Month"
         },
         "year": {
           "type": "string",
-          "description": "YYYY"
+          "description": "YYYY",
+          "label": "Year"
         },
         "from": {
           "type": "string",
-          "description": "YYYY-MM"
+          "description": "YYYY-MM",
+          "label": "From"
         },
         "to": {
           "type": "string",
-          "description": "YYYY-MM"
+          "description": "YYYY-MM",
+          "label": "To"
         }
       },
       "required": [
@@ -731,6 +847,8 @@
     },
     {
       "name": "finance_afford",
+      "label": "Can I afford it?",
+      "help": "Checks a purchase against your normal budget and goals, and finds the earliest month it fits.",
       "description": "Can I afford it, on the user's normal Surplus budget (not a saved plan): yes/no for a month they name, or the earliest month, after spending and the saving their goals need, keeping the emergency fund. Says why when it can't and what would make room. Changes nothing. Use for 'can I afford…', 'can we buy… in March', 'is it ok to spend 40k on…'. For a saved plan use finance_plan_afford. Repeat its verdict and figures exactly.",
       "command": [
         "bridge",
@@ -752,23 +870,30 @@
       "parameters": {
         "amount": {
           "type": "string",
-          "description": "Price in pesos, digits only"
+          "description": "Price in pesos, digits only",
+          "label": "Price"
         },
         "what": {
           "type": "string",
-          "description": "What it is, e.g. 'PS5 Pro'"
+          "description": "What it is, e.g. 'PS5 Pro'",
+          "label": "What"
         },
         "month": {
           "type": "string",
-          "description": "When they want it (2027-03 or 'March'), if they said"
+          "description": "When they want it (2027-03 or 'March'), if they said",
+          "label": "When",
+          "help": "e.g. 2027-03 or March"
         },
         "for": {
           "type": "string",
-          "description": "Only if one person pays alone: their name"
+          "description": "Only if one person pays alone: their name",
+          "label": "Whose"
         },
         "keep": {
           "type": "string",
-          "description": "Minimum each person keeps, if they said"
+          "description": "Minimum each person keeps, if they said",
+          "label": "Keep at least",
+          "help": "Minimum each person keeps a month"
         }
       },
       "required": [
@@ -782,6 +907,8 @@
     },
     {
       "name": "finance_goal_add",
+      "label": "Add a goal",
+      "help": "Add a savings goal to Surplus. You confirm on the desktop.",
       "description": "Add a savings goal to Surplus (the user confirms on the desktop). Use when the user asks to add/save/enter something as a goal, e.g. after finance_afford offers it and they say yes. Use the amount and month the user or finance_afford gave.",
       "command": [
         "bridge",
@@ -804,23 +931,29 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Goal name, e.g. 'PS5 Pro'"
+          "description": "Goal name, e.g. 'PS5 Pro'",
+          "label": "Name"
         },
         "target": {
           "type": "string",
-          "description": "Target in pesos, digits only"
+          "description": "Target in pesos, digits only",
+          "label": "Target"
         },
         "date": {
           "type": "string",
-          "description": "Target month (2027-06 or 'June')"
+          "description": "Target month (2027-06 or 'June')",
+          "label": "Target month",
+          "help": "e.g. 2027-06 or June"
         },
         "for": {
           "type": "string",
-          "description": "Only if it's one person's goal: their name"
+          "description": "Only if it's one person's goal: their name",
+          "label": "Whose"
         },
         "saved": {
           "type": "string",
-          "description": "Already saved toward it, if they said"
+          "description": "Already saved toward it, if they said",
+          "label": "Already saved"
         },
         "importance": {
           "type": "string",
@@ -829,7 +962,9 @@
             "want",
             "nice"
           ],
-          "description": "need = must be on time; nice = fine if it slips"
+          "description": "need = must be on time; nice = fine if it slips",
+          "label": "Importance",
+          "help": "Need: must be on time. Nice: fine if it slips."
         }
       },
       "required": [
@@ -840,6 +975,8 @@
     },
     {
       "name": "finance_goal_change",
+      "label": "Change a goal",
+      "help": "Change a goal's target, date, name, owner or importance.",
       "description": "Change a Surplus savings goal: target, date, name, whose it is, importance (the user confirms on the desktop).",
       "command": [
         "bridge",
@@ -864,23 +1001,28 @@
       "parameters": {
         "goal": {
           "type": "string",
-          "description": "The goal's name (words from it are enough)"
+          "description": "The goal's name (words from it are enough)",
+          "label": "Goal"
         },
         "target": {
           "type": "string",
-          "description": "New target in pesos"
+          "description": "New target in pesos",
+          "label": "Target"
         },
         "date": {
           "type": "string",
-          "description": "New target month"
+          "description": "New target month",
+          "label": "Date"
         },
         "rename": {
           "type": "string",
-          "description": "New name"
+          "description": "New name",
+          "label": "New name"
         },
         "for": {
           "type": "string",
-          "description": "Whose goal: a name, or 'shared'"
+          "description": "Whose goal: a name, or 'shared'",
+          "label": "Whose"
         },
         "importance": {
           "type": "string",
@@ -888,7 +1030,8 @@
             "need",
             "want",
             "nice"
-          ]
+          ],
+          "label": "Importance"
         }
       },
       "required": [
@@ -898,6 +1041,8 @@
     },
     {
       "name": "finance_goal_remove",
+      "label": "Remove a goal",
+      "help": "Delete a savings goal from Surplus. You confirm on the desktop.",
       "description": "Delete a savings goal from Surplus, only when the user asks (they confirm on the desktop).",
       "command": [
         "bridge",
@@ -907,7 +1052,8 @@
       "parameters": {
         "goal": {
           "type": "string",
-          "description": "The goal's name"
+          "description": "The goal's name",
+          "label": "Goal"
         }
       },
       "required": [
@@ -917,6 +1063,8 @@
     },
     {
       "name": "finance_goal_save",
+      "label": "Add to a goal",
+      "help": "Record money put into, or taken out of, a savings goal.",
       "description": "Record money put into (or taken out of, withdraw=yes) a Surplus savings goal, e.g. 'I put 2000 into the Japan fund'. Only with an amount the user said.",
       "command": [
         "bridge",
@@ -933,22 +1081,27 @@
       "parameters": {
         "goal": {
           "type": "string",
-          "description": "The goal's name"
+          "description": "The goal's name",
+          "label": "Goal"
         },
         "amount": {
           "type": "string",
-          "description": "Pesos, digits only"
+          "description": "Pesos, digits only",
+          "label": "Amount"
         },
         "withdraw": {
           "type": "string",
           "enum": [
             "yes",
             "no"
-          ]
+          ],
+          "label": "Withdraw",
+          "help": "Yes to take money out instead"
         },
         "by": {
           "type": "string",
-          "description": "Who put it in, if said"
+          "description": "Who put it in, if said",
+          "label": "Group by"
         }
       },
       "required": [

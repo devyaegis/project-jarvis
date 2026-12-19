@@ -22,8 +22,10 @@ const TITLES = {
 const PARAMS = { who: 'Who', salary: 'Basic salary a month', allowance: 'Non-taxable allowance a month', bonus: 'Other bonuses a year',
   thirteenth: '13th month', freelance: 'Freelance a month', price: 'House price', by: 'Buy by (year)', age: 'Age when buying',
   name: 'Plan', month: 'Month', amount: 'Amount', preview: 'Preview only' };
+const ENUM = { xlsx: 'Excel (.xlsx)', csv: 'CSV', ofw: 'OFW', sss: 'SSS salary loan', mpl: 'Pag-IBIG MPL', self: 'Self-employed',
+  networth: 'Net worth', 'per-item': 'Per item', 'freelance-expenses': 'Freelance expenses', 261: '261 (5-day week)', 313: '313 (6-day week)' };
 const human = s => s.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
-const toolTitle = t => TITLES[t.name] || (t.name.startsWith('finance_plan_') ? 'Plan: ' + t.name.slice(13).replace(/_/g, ' ')
+const toolTitle = t => t.label || TITLES[t.name] || (t.name.startsWith('finance_plan_') ? 'Plan: ' + t.name.slice(13).replace(/_/g, ' ')
   : human(t.name.replace(/^(finance_|research_|library_|files_|system_)/, '')));
 // what each main tool is for, in plain words (the model's descriptions are written for the model)
 const BLURBS = {
@@ -33,7 +35,12 @@ const BLURBS = {
   finance_income: 'Each person’s real pay in Surplus: deductions, tax and take-home.',
   finance_summary: 'This month’s spending, budget and goals.', finance_review: 'Balances, net worth, spending, health checks and next steps.'
 };
-const blurb = t => BLURBS[t.name] || t.description.split(/(?<=[.:])\s/)[0].replace(/\b([A-Z]{4,})\b/g, w => w.toLowerCase());
+const blurb = t => t.help || BLURBS[t.name] || plain(t.description).split(/(?<=[.:])\s/)[0];
+// model-facing wording ("the user says…", "digits only", SHOUTED words, tool_names) made readable for people
+const plain = s => (s || '').replace(/\bthe user (says|said|gave|asks)\b/gi, (_, v) => 'you ' + ({ says: 'say', asks: 'ask' }[v] || v))
+  .replace(/\bthe user's\b/gi, 'your').replace(/\bthe user\b/gi, 'you').replace(/,?\s*digits only/gi, '')
+  .replace(/\b(?!YYYY)([A-Z]{4,})\b/g, w => w.toLowerCase()).replace(/\b[a-z]+_[a-z_]+\b/g, w => human(w.replace(/^(finance_|research_|library_|files_)/, '')).toLowerCase())
+  .replace(/\s{2,}/g, ' ').trim();
 const QUICK = { jarvis: ['finance_summary', 'finance_tax', 'finance_13th', 'finance_house', 'agenda', 'habit_status', 'system_report'],
   elmer: ['agenda', 'todo_list', 'project_status', 'library_search', 'research_brief'] };
 const SUGGEST = {
@@ -157,7 +164,7 @@ function showEmpty() {
 function botMessage() {
   const msg = el('div', 'msg bot');
   const av = el('div', 'avatar');
-  av.innerHTML = '<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="#bfe7df" stroke-width="7"/><circle cx="32" cy="32" r="8" fill="#fff"/></svg>';
+  av.innerHTML = '<svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="7"/><circle cx="32" cy="32" r="8" fill="currentColor"/></svg>';
   const body = el('div', 'bot-body');
   msg.append(av, body);
   thread.append(msg);
@@ -369,7 +376,7 @@ function renderToolList(filter = '') {
   const byGroup = {};
   for (const t of state.tools.tools || []) {
     if (t.name === 'remember' || t.name === 'calc') continue;
-    if (f && !(toolTitle(t) + ' ' + t.name + ' ' + t.description).toLowerCase().includes(f)) continue;
+    if (f && !(toolTitle(t) + ' ' + t.name + ' ' + (t.help || '') + ' ' + t.description).toLowerCase().includes(f)) continue;
     (byGroup[t.group] = byGroup[t.group] || []).push(t);
   }
   const order = Object.keys(GROUPS);
@@ -382,28 +389,29 @@ function renderToolList(filter = '') {
       box.append(b);
     }
   }
-  if (!box.children.length) box.append(el('p', 'small muted', state.tools.error ? "Couldn't load the tools: " + state.tools.error : 'Nothing matches.'));
+  if (!box.children.length) box.append(el('p', 'small muted', state.tools.error ? "Couldn't load the tools. " + state.tools.error.trim().split('\n').pop().slice(0, 160) : 'Nothing matches.'));
 }
 $('#tool-search').addEventListener('input', e => renderToolList(e.target.value));
 
 function field(key, spec, required) {
   const wrap = el('div', 'field');
   const id = 'f-' + key;
-  const lab = el('label', null, PARAMS[key] || human(key)); lab.htmlFor = id;
-  if (required) lab.append(el('span', 'req', '*'));
+  const lab = el('label', null, spec.label || PARAMS[key] || human(key)); lab.htmlFor = id;
+  if (required) lab.append(el('span', 'req', 'Required'));
   let inp;
   if (spec.enum) {
     inp = el('select');
     if (!required) inp.append(new Option('—', ''));
-    for (const v of spec.enum) inp.append(new Option(String(v), String(v)));
+    for (const v of spec.enum) inp.append(new Option(ENUM[v] || human(String(v)), String(v)));
   } else {
     inp = el('input'); inp.type = 'text';
     if (/amount|salary|price|allowance|bonus|thirteenth|freelance|monthly|lump/.test(key)) inp.inputMode = 'decimal';
   }
   inp.id = id; inp.name = key; if (required) inp.required = true;
+  const help = spec.help || plain(spec.description);
   wrap.append(lab, inp);
-  if (spec.description) wrap.append(el('small', null, spec.description));
-  if (spec.description && spec.description.length > 90) wrap.classList.add('wide');
+  if (help) { const h = el('small', null, help); h.id = id + '-help'; inp.setAttribute('aria-describedby', h.id); wrap.append(h); }
+  if (help && help.length > 90) wrap.classList.add('wide');
   return wrap;
 }
 
@@ -441,7 +449,7 @@ function openTool(name) {
     let d;
     try { d = await (await post('/api/run', { name, args })).json(); } catch (_) { d = { ok: false, output: "Can't reach the Jarvis app." }; }
     run.disabled = false; run.textContent = 'Run';
-    const shown = Object.entries(args).map(([k, v]) => `${PARAMS[k] || human(k)}: ${/^\d{4,}$/.test(v) && !/year|by|month/.test(k) ? Number(v).toLocaleString('en') : v}`).join(' · ');
+    const shown = Object.entries(args).map(([k, v]) => `${(t.params[k] || {}).label || PARAMS[k] || human(k)}: ${/^\d{4,}$/.test(v) && !/year|by|month/.test(k) ? Number(v).toLocaleString('en') : v}`).join(' · ');
     const panel = d.ok ? outputPanel(shown || toolTitle(t), d.output || 'Done.') : el('div', 'err', d.output || 'Failed.');
     let h = runs.querySelector('h2');
     if (!h) { h = el('h2', null, 'Results'); runs.prepend(h); }

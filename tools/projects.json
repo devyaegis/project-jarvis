@@ -21,6 +21,8 @@
   "tools": [
     {
       "name": "project_list",
+      "label": "Projects",
+      "help": "Your projects with their open to-dos.",
       "description": "List the user's projects with their open to-do counts.",
       "command": [
         "planner",
@@ -30,6 +32,8 @@
     },
     {
       "name": "project_show",
+      "label": "Project details",
+      "help": "Description, folder, git state and open to-dos.",
       "description": "Details of one project: description, folder, git state (uncommitted/unpushed changes) and open to-dos.",
       "command": [
         "planner",
@@ -40,7 +44,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Project name"
+          "description": "Project name",
+          "label": "Name"
         }
       },
       "required": [
@@ -49,6 +54,8 @@
     },
     {
       "name": "project_add",
+      "label": "Add a project",
+      "help": "Register a new project to manage.",
       "description": "Register a new project to manage.",
       "command": [
         "planner",
@@ -67,15 +74,18 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Short name"
+          "description": "Short name",
+          "label": "Name"
         },
         "path": {
           "type": "string",
-          "description": "Folder of the project's code, if any"
+          "description": "Folder of the project's code, if any",
+          "label": "Path"
         },
         "description": {
           "type": "string",
-          "description": "One-line description"
+          "description": "One-line description",
+          "label": "Description"
         }
       },
       "required": [
@@ -84,6 +94,8 @@
     },
     {
       "name": "project_set_status",
+      "label": "Set project status",
+      "help": "Mark a project active, paused or done.",
       "description": "Mark a project active, paused or done.",
       "command": [
         "planner",
@@ -96,7 +108,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Project name"
+          "description": "Project name",
+          "label": "Name"
         },
         "status": {
           "type": "string",
@@ -104,7 +117,8 @@
             "active",
             "paused",
             "done"
-          ]
+          ],
+          "label": "Status"
         }
       },
       "required": [
@@ -114,6 +128,8 @@
     },
     {
       "name": "projects_git_status",
+      "label": "Git status",
+      "help": "Uncommitted changes, unpushed commits and new commits to pull, for every project.",
       "description": "Check every project's git repo: uncommitted changes, commits not pushed, and new commits on GitHub to pull.",
       "command": [
         "bridge",
@@ -123,6 +139,8 @@
     },
     {
       "name": "project_update",
+      "label": "Update a project",
+      "help": "Pull the latest code and re-run its installer. You confirm on the desktop.",
       "description": "Pull the latest code for a project from GitHub and re-run its install.sh. The user confirms on the desktop.",
       "command": [
         "bridge",
@@ -132,7 +150,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Project name"
+          "description": "Project name",
+          "label": "Name"
         }
       },
       "required": [

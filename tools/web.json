@@ -36,6 +36,8 @@
   "tools": [
     {
       "name": "web_search",
+      "label": "Search the web",
+      "help": "Titles, links and snippets for a query.",
       "description": "Search the web. Returns titles, links and snippets. Then use web_read on the best links for facts.",
       "command": [
         "bridge",
@@ -45,7 +47,8 @@
       "parameters": {
         "query": {
           "type": "string",
-          "description": "A search query, e.g. 'bus dispatch software Philippines'"
+          "description": "A search query, e.g. 'bus dispatch software Philippines'",
+          "label": "Search for"
         }
       },
       "required": [

@@ -4,6 +4,8 @@
   "tools": [
     {
       "name": "habit_status",
+      "label": "Habits",
+      "help": "Every habit with today's check-ins and current and best streaks.",
       "description": "Every habit with today's check-ins, current and best streak, and 'days': check-ins per day, oldest first, ending today. Use for any question about habits or progress.",
       "command": [
         "habit",
@@ -16,12 +18,16 @@
         "weeks": {
           "type": "integer",
           "description": "How many weeks of history to include (1-53). Use 1-2 for recent questions, more for monthly or yearly ones.",
-          "default": 2
+          "default": 2,
+          "label": "Weeks of history",
+          "help": "1–53"
         }
       }
     },
     {
       "name": "habit_check_in",
+      "label": "Check in",
+      "help": "Log that you did a habit.",
       "description": "Log that the user did a habit. Use when the user says they did something, e.g. 'went to the gym' or 'drank 3 glasses of water'.",
       "command": [
         "habit",
@@ -35,17 +41,20 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "The habit's name exactly as habit_status lists it"
+          "description": "The habit's name exactly as habit_status lists it",
+          "label": "Name"
         },
         "count": {
           "type": "integer",
           "description": "How many check-ins to add",
-          "default": 1
+          "default": 1,
+          "label": "How many"
         },
         "date": {
           "type": "string",
           "description": "YYYY-MM-DD, or 'today' / 'yesterday'",
-          "default": "today"
+          "default": "today",
+          "label": "Date"
         }
       },
       "required": [
@@ -54,6 +63,8 @@
     },
     {
       "name": "habit_undo",
+      "label": "Undo a check-in",
+      "help": "Remove check-ins logged by mistake.",
       "description": "Remove check-ins from a habit on a day, e.g. when the user logged something by mistake.",
       "command": [
         "habit",
@@ -67,17 +78,20 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "The habit's name"
+          "description": "The habit's name",
+          "label": "Name"
         },
         "count": {
           "type": "integer",
           "description": "How many check-ins to remove",
-          "default": 1
+          "default": 1,
+          "label": "How many"
         },
         "date": {
           "type": "string",
           "description": "YYYY-MM-DD, or 'today' / 'yesterday'",
-          "default": "today"
+          "default": "today",
+          "label": "Date"
         }
       },
       "required": [
@@ -86,6 +100,8 @@
     },
     {
       "name": "habit_create",
+      "label": "New habit",
+      "help": "Start tracking a new habit.",
       "description": "Start tracking a new habit.",
       "command": [
         "habit",
@@ -99,11 +115,14 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "Short name, e.g. 'gym' or 'read'"
+          "description": "Short name, e.g. 'gym' or 'read'",
+          "label": "Name"
         },
         "goal": {
           "type": "integer",
-          "description": "Check-ins per day that count as a full day (e.g. 8 for glasses of water). Leave out for normal habits."
+          "description": "Check-ins per day that count as a full day (e.g. 8 for glasses of water). Leave out for normal habits.",
+          "label": "Daily goal",
+          "help": "Check-ins that make a full day, e.g. 8 glasses. Leave empty for yes/no habits."
         }
       },
       "required": [
@@ -112,6 +131,8 @@
     },
     {
       "name": "habit_delete",
+      "label": "Delete a habit",
+      "help": "Permanently delete a habit and all its history.",
       "description": "Permanently delete a habit and all its history. Only when the user explicitly asks.",
       "command": [
         "habit",
@@ -122,7 +143,8 @@
       "parameters": {
         "name": {
           "type": "string",
-          "description": "The habit's name"
+          "description": "The habit's name",
+          "label": "Name"
         }
       },
       "required": [

@@ -33,6 +33,8 @@
   "tools": [
     {
       "name": "system_report",
+      "label": "PC health",
+      "help": "Disk, memory, temperatures, services, updates and cleanup in one check.",
       "description": "Full PC health check: disk, memory, CPU/GPU temperature, failed services, Jarvis containers, error logs, pending updates, cleanup. Use for 'how's my PC', 'anything wrong'.",
       "command": [
         "bridge",
@@ -42,6 +44,8 @@
     },
     {
       "name": "system_updates",
+      "label": "Pending updates",
+      "help": "Package updates waiting, and when you last updated.",
       "description": "List pending package updates and when the system was last updated.",
       "command": [
         "bridge",
@@ -51,6 +55,8 @@
     },
     {
       "name": "system_upgrade",
+      "label": "Update the system",
+      "help": "Start a full system update. You confirm, then enter your password.",
       "description": "Start a full system update. The user confirms on the desktop, then a terminal opens for their password.",
       "command": [
         "bridge",
@@ -60,6 +66,8 @@
     },
     {
       "name": "services_status",
+      "label": "Services",
+      "help": "Whether your watched background services are running.",
       "description": "Whether the user's watched background services (Docker, network, Jarvis bridge and reminders…) are running.",
       "command": [
         "bridge",
@@ -68,6 +76,8 @@
     },
     {
       "name": "service_info",
+      "label": "Service details",
+      "help": "Status or recent log lines of one service.",
       "description": "Status or recent log lines of one service, to find out why something isn't working.",
       "command": [
         "bridge",
@@ -81,11 +91,13 @@
           "enum": [
             "status",
             "logs"
-          ]
+          ],
+          "label": "Action"
         },
         "name": {
           "type": "string",
-          "description": "Service name, e.g. docker, NetworkManager, bluetooth"
+          "description": "Service name, e.g. docker, NetworkManager, bluetooth",
+          "label": "Name"
         }
       },
       "required": [
@@ -95,6 +107,8 @@
     },
     {
       "name": "service_control",
+      "label": "Start or stop a service",
+      "help": "Start, stop or restart a service. You confirm on the desktop.",
       "description": "Start, stop or restart a service. The user confirms on the desktop.",
       "command": [
         "bridge",
@@ -109,11 +123,13 @@
             "start",
             "stop",
             "restart"
-          ]
+          ],
+          "label": "Action"
         },
         "name": {
           "type": "string",
-          "description": "Service name"
+          "description": "Service name",
+          "label": "Name"
         }
       },
       "required": [
@@ -124,6 +140,8 @@
     },
     {
       "name": "cleanup_report",
+      "label": "Disk cleanup report",
+      "help": "Space used by the package cache, unused packages and logs.",
       "description": "How much space the package cache, unused packages and logs take.",
       "command": [
         "bridge",
@@ -133,6 +151,8 @@
     },
     {
       "name": "cleanup_run",
+      "label": "Clean up",
+      "help": "Clear the package cache, unused packages and old logs. You confirm first.",
       "description": "Clean the package cache, remove unused packages and trim old logs. The user confirms on the desktop, then a terminal opens for their password.",
       "command": [
         "bridge",

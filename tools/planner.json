@@ -4,6 +4,8 @@
   "tools": [
     {
       "name": "agenda",
+      "label": "Agenda",
+      "help": "Events, reminders and to-dos for the coming days, plus anything overdue.",
       "description": "Show events, reminders and due to-dos for a range of days, plus overdue to-dos. Use for 'what's on today/this week', 'am I free on…'.",
       "command": [
         "planner",
@@ -19,16 +21,20 @@
         "days": {
           "type": "integer",
           "description": "Number of days to show, starting at start",
-          "default": 1
+          "default": 1,
+          "label": "Days"
         },
         "start": {
           "type": "string",
-          "description": "First day, YYYY-MM-DD (default today)"
+          "description": "First day, YYYY-MM-DD (default today)",
+          "label": "Start"
         }
       }
     },
     {
       "name": "event_add",
+      "label": "Add an event",
+      "help": "Put an appointment, meeting or birthday on the calendar.",
       "description": "Add a calendar event: an appointment, meeting, birthday or anything on a date.",
       "command": [
         "planner",
@@ -59,19 +65,23 @@
       "parameters": {
         "title": {
           "type": "string",
-          "description": "Short title"
+          "description": "Short title",
+          "label": "Title"
         },
         "date": {
           "type": "string",
-          "description": "YYYY-MM-DD (first date if it repeats)"
+          "description": "YYYY-MM-DD (first date if it repeats)",
+          "label": "Date"
         },
         "time": {
           "type": "string",
-          "description": "Start time HH:MM. Leave out for all-day events."
+          "description": "Start time HH:MM. Leave out for all-day events.",
+          "label": "Time"
         },
         "end": {
           "type": "string",
-          "description": "End time HH:MM"
+          "description": "End time HH:MM",
+          "label": "End"
         },
         "repeat": {
           "type": "string",
@@ -83,15 +93,18 @@
             "monthly",
             "yearly"
           ],
-          "description": "How it repeats (birthdays: yearly)"
+          "description": "How it repeats (birthdays: yearly)",
+          "label": "Repeats"
         },
         "remind_minutes": {
           "type": "integer",
-          "description": "Minutes before the start to send a notification"
+          "description": "Minutes before the start to send a notification",
+          "label": "Remind me (minutes before)"
         },
         "notes": {
           "type": "string",
-          "description": "Extra details like a place"
+          "description": "Extra details like a place",
+          "label": "Notes"
         }
       },
       "required": [
@@ -101,6 +114,8 @@
     },
     {
       "name": "event_edit",
+      "label": "Change an event",
+      "help": "Move, rename or change the reminder of an event by its number.",
       "description": "Change an existing event by its #id (look it up with agenda first): move it, rename it, change its reminder.",
       "command": [
         "planner",
@@ -139,23 +154,28 @@
       "parameters": {
         "id": {
           "type": "integer",
-          "description": "The event's id number"
+          "description": "The event's id number",
+          "label": "Number"
         },
         "title": {
           "type": "string",
-          "description": "New title"
+          "description": "New title",
+          "label": "Title"
         },
         "date": {
           "type": "string",
-          "description": "New date YYYY-MM-DD"
+          "description": "New date YYYY-MM-DD",
+          "label": "Date"
         },
         "time": {
           "type": "string",
-          "description": "New start time HH:MM, or 'none' to make it all-day"
+          "description": "New start time HH:MM, or 'none' to make it all-day",
+          "label": "Time"
         },
         "end": {
           "type": "string",
-          "description": "New end time HH:MM"
+          "description": "New end time HH:MM",
+          "label": "End"
         },
         "repeat": {
           "type": "string",
@@ -166,15 +186,18 @@
             "weekly",
             "monthly",
             "yearly"
-          ]
+          ],
+          "label": "Repeats"
         },
         "remind_minutes": {
           "type": "integer",
-          "description": "Minutes before the start to notify"
+          "description": "Minutes before the start to notify",
+          "label": "Remind me (minutes before)"
         },
         "notes": {
           "type": "string",
-          "description": "New notes"
+          "description": "New notes",
+          "label": "Notes"
         }
       },
       "required": [
@@ -183,6 +206,8 @@
     },
     {
       "name": "calendar_sync",
+      "label": "Sync Google Calendar",
+      "help": "Sync now. It also syncs by itself every 10 minutes.",
       "description": "Sync with Google Calendar right now (it also syncs by itself every 10 minutes). Use after adding or changing events if the user wants them on their phone immediately.",
       "command": [
         "bridge",
@@ -192,6 +217,8 @@
     },
     {
       "name": "reminder_add",
+      "label": "Set a reminder",
+      "help": "A one-off notification at a time, or after a while.",
       "description": "Set a one-off reminder that pops up as a notification. Give either at or in.",
       "command": [
         "planner",
@@ -209,15 +236,18 @@
       "parameters": {
         "text": {
           "type": "string",
-          "description": "What to remind about"
+          "description": "What to remind about",
+          "label": "Text"
         },
         "at": {
           "type": "string",
-          "description": "When: 'YYYY-MM-DD HH:MM'"
+          "description": "When: 'YYYY-MM-DD HH:MM'",
+          "label": "At"
         },
         "in": {
           "type": "string",
-          "description": "How long from now, e.g. '20m', '2h', '1h30m'"
+          "description": "How long from now, e.g. '20m', '2h', '1h30m'",
+          "label": "In"
         }
       },
       "required": [
@@ -226,6 +256,8 @@
     },
     {
       "name": "todo_add",
+      "label": "Add a to-do",
+      "help": "Add a task, optionally for a project.",
       "description": "Add a to-do / task, optionally for a project.",
       "command": [
         "planner",
@@ -248,15 +280,18 @@
       "parameters": {
         "text": {
           "type": "string",
-          "description": "The task"
+          "description": "The task",
+          "label": "Text"
         },
         "due": {
           "type": "string",
-          "description": "Due date YYYY-MM-DD, if any"
+          "description": "Due date YYYY-MM-DD, if any",
+          "label": "Due"
         },
         "project": {
           "type": "string",
-          "description": "Project name, if the task belongs to one"
+          "description": "Project name, if the task belongs to one",
+          "label": "Project"
         },
         "priority": {
           "type": "string",
@@ -264,7 +299,8 @@
             "high",
             "normal",
             "low"
-          ]
+          ],
+          "label": "Priority"
         }
       },
       "required": [
@@ -273,6 +309,8 @@
     },
     {
       "name": "todo_list",
+      "label": "To-dos",
+      "help": "Open to-dos with their numbers.",
       "description": "List open to-dos with their #ids, optionally for one project.",
       "command": [
         "planner",
@@ -286,12 +324,15 @@
       "parameters": {
         "project": {
           "type": "string",
-          "description": "Only this project's to-dos"
+          "description": "Only this project's to-dos",
+          "label": "Project"
         }
       }
     },
     {
       "name": "todo_done",
+      "label": "Finish a to-do",
+      "help": "Mark a to-do as done by its number.",
       "description": "Mark a to-do as finished, by its #id.",
       "command": [
         "planner",
@@ -302,7 +343,8 @@
       "parameters": {
         "id": {
           "type": "integer",
-          "description": "The to-do's id number"
+          "description": "The to-do's id number",
+          "label": "Number"
         }
       },
       "required": [
@@ -311,6 +353,8 @@
     },
     {
       "name": "item_delete",
+      "label": "Delete an item",
+      "help": "Delete an event, reminder, to-do or project by its number.",
       "description": "Delete an event, reminder, to-do or project by its #id.",
       "command": [
         "planner",
@@ -320,7 +364,8 @@
       "parameters": {
         "id": {
           "type": "integer",
-          "description": "The item's id number"
+          "description": "The item's id number",
+          "label": "Number"
         }
       },
       "required": [
