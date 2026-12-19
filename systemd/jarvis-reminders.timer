@@ -1,0 +1,9 @@
+[Unit]
+Description=Jarvis: check for due reminders every minute
+
+[Timer]
+OnCalendar=*:*:00
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

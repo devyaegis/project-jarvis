@@ -1,0 +1,19 @@
+# Sites Jarvis' containers may reach. Everything else is blocked.
+# One domain per line; a domain also allows its subdomains (github.com covers api.github.com).
+# Changes apply immediately, no restart needed. See what was blocked: docker logs jarvis-proxy
+
+# Model downloads (Ollama's registry and the storage it serves files from)
+ollama.com
+registry.ollama.ai
+r2.cloudflarestorage.com
+
+# GitHub
+github.com
+githubusercontent.com
+
+# Reminders to your phone (Discord webhook)
+discord.com
+discordapp.com
+
+# Google Calendar sync (sign-in tokens + calendar API)
+googleapis.com

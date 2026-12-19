@@ -1,0 +1,9 @@
+[Unit]
+Description=Jarvis: morning agenda and PC health check (08:30, or at login if the PC was off)
+
+[Timer]
+OnCalendar=*-*-* 08:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

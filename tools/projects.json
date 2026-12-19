@@ -1,0 +1,144 @@
+{
+  "about": "the user's software projects: to-dos, status, git, updates",
+  "keywords": [
+    "project",
+    "repo",
+    "git",
+    "commit",
+    "push",
+    "pull",
+    "branch",
+    "code",
+    "jarvis",
+    "habit-tracker",
+    "habit tracker",
+    "greeter",
+    "finance-planner",
+    "deploy",
+    "unpushed",
+    "uncommitted"
+  ],
+  "tools": [
+    {
+      "name": "project_list",
+      "description": "List the user's projects with their open to-do counts.",
+      "command": [
+        "planner",
+        "project",
+        "list"
+      ]
+    },
+    {
+      "name": "project_show",
+      "description": "Details of one project: description, folder, git state (uncommitted/unpushed changes) and open to-dos.",
+      "command": [
+        "planner",
+        "project",
+        "show",
+        "{name}"
+      ],
+      "parameters": {
+        "name": {
+          "type": "string",
+          "description": "Project name"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    {
+      "name": "project_add",
+      "description": "Register a new project to manage.",
+      "command": [
+        "planner",
+        "project",
+        "add",
+        "{name}",
+        [
+          "--path",
+          "{path}"
+        ],
+        [
+          "--description",
+          "{description}"
+        ]
+      ],
+      "parameters": {
+        "name": {
+          "type": "string",
+          "description": "Short name"
+        },
+        "path": {
+          "type": "string",
+          "description": "Folder of the project's code, if any"
+        },
+        "description": {
+          "type": "string",
+          "description": "One-line description"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    {
+      "name": "project_set_status",
+      "description": "Mark a project active, paused or done.",
+      "command": [
+        "planner",
+        "project",
+        "set",
+        "{name}",
+        "--status",
+        "{status}"
+      ],
+      "parameters": {
+        "name": {
+          "type": "string",
+          "description": "Project name"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "paused",
+            "done"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ]
+    },
+    {
+      "name": "projects_git_status",
+      "description": "Check every project's git repo: uncommitted changes, commits not pushed, and new commits on GitHub to pull.",
+      "command": [
+        "bridge",
+        "projects_git_status"
+      ],
+      "timeout": 130
+    },
+    {
+      "name": "project_update",
+      "description": "Pull the latest code for a project from GitHub and re-run its install.sh. The user confirms on the desktop.",
+      "command": [
+        "bridge",
+        "project_update",
+        "name={name}"
+      ],
+      "parameters": {
+        "name": {
+          "type": "string",
+          "description": "Project name"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "timeout": 300
+    }
+  ]
+}

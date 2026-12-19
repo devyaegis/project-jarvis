@@ -1,0 +1,11 @@
+# Adds the NVIDIA GPU to the model container. install.sh enables this file
+# (COMPOSE_FILE in .env) when it finds an NVIDIA card.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

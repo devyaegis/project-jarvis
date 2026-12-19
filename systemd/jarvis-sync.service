@@ -1,0 +1,7 @@
+[Unit]
+Description=Jarvis: Google Calendar sync, and plans sent to Surplus
+
+[Service]
+Type=oneshot
+ExecStart=-%h/.local/bin/finance plan publish --quiet
+ExecStart=%h/.local/bin/planner google sync --quiet

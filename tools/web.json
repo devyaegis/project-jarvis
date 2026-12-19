@@ -1,0 +1,59 @@
+{
+  "about": "searching the internet (markets, competitors, companies, prices, news, regulations)",
+  "keywords": [
+    "web",
+    "internet",
+    "online",
+    "google",
+    "search",
+    "look up",
+    "lookup",
+    "website",
+    "site",
+    "http",
+    "url",
+    "link",
+    "news",
+    "latest",
+    "market",
+    "competitor",
+    "competitors",
+    "industry",
+    "pricing",
+    "price",
+    "company",
+    "companies",
+    "startup",
+    "funding",
+    "investor",
+    "investors",
+    "regulation",
+    "statistics",
+    "stats",
+    "trend",
+    "trends"
+  ],
+  "tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web. Returns titles, links and snippets. Then use web_read on the best links for facts.",
+      "command": [
+        "bridge",
+        "web_search",
+        "query={query}"
+      ],
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "A search query, e.g. 'bus dispatch software Philippines'"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "timeout": 50,
+      "max_output": 4000,
+      "max_per_reply": 3
+    }
+  ]
+}

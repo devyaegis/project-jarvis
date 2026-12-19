@@ -1,0 +1,7 @@
+[Unit]
+Description=Jarvis: morning agenda and PC health check
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/planner agenda --notify
+ExecStart=%h/.local/bin/syscheck report --notify

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "dev.jarvis.agenda",
+        "Name": "Jarvis Agenda",
+        "Description": "Today's events, reminders and to-dos from Jarvis, as a phone-style tile",
+        "Icon": "view-calendar-day",
+        "Category": "Date and Time",
+        "License": "MIT",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

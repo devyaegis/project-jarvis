@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "dev.jarvis.health",
+        "Name": "Jarvis PC Health",
+        "Description": "Disk, memory, temperatures, updates and problems at a glance, as a phone-style tile",
+        "Icon": "computer",
+        "Category": "System Information",
+        "License": "MIT",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

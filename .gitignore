@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local settings written by install.sh (see .env.example)
+.env
+
+# Build context copied in by install.sh
+docker/build/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

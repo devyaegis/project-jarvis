@@ -1,0 +1,6 @@
+[Unit]
+Description=Jarvis: send due reminders
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/planner notify

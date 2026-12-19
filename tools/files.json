@@ -1,0 +1,129 @@
+{
+  "about": "the user's files: Obsidian vaults, notes, documents, project folders (read, search, list) and saving drafts",
+  "keywords": [
+    "file",
+    "files",
+    "document",
+    "documents",
+    "doc",
+    "docs",
+    "note",
+    "notes",
+    "folder",
+    "vault",
+    "obsidian",
+    "read",
+    "open",
+    ".md",
+    "markdown",
+    "draft",
+    "drafts",
+    "save",
+    "write up",
+    "pitch",
+    "deck",
+    "proposal",
+    "section",
+    "para"
+  ],
+  "tools": [
+    {
+      "name": "files_search",
+      "description": "Find the user's files by name or content (notes, documents, project files). Returns full paths, newest first.",
+      "command": [
+        "bridge",
+        "files_search",
+        "query={query}"
+      ],
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "A few keywords, e.g. 'bus dispatching'"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "timeout": 50,
+      "max_output": 4000,
+      "max_per_reply": 4
+    },
+    {
+      "name": "files_read",
+      "description": "Read a file's text (Markdown, text, CSV …) by its full path, in parts of ~6000 characters. Read it yourself; never ask the user to paste a file.",
+      "command": [
+        "bridge",
+        "files_read",
+        "path={path}",
+        "part={part}"
+      ],
+      "parameters": {
+        "path": {
+          "type": "string",
+          "description": "Full path from files_search or files_list, or a path the user gave"
+        },
+        "part": {
+          "type": "string",
+          "description": "Which part, when the file says there is more",
+          "default": "1"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "max_output": 6800,
+      "max_per_reply": 6
+    },
+    {
+      "name": "files_list",
+      "description": "List what's in a folder.",
+      "command": [
+        "bridge",
+        "files_list",
+        "path={path}"
+      ],
+      "parameters": {
+        "path": {
+          "type": "string",
+          "description": "Full folder path"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "max_output": 4000
+    },
+    {
+      "name": "files_save_draft",
+      "description": "Save a draft you wrote (Markdown) as a new note in the user's drafts folder. Never overwrites. Say where it was saved.",
+      "command": [
+        "bridge",
+        "files_save_draft",
+        "title={title}",
+        "text={text}"
+      ],
+      "parameters": {
+        "title": {
+          "type": "string",
+          "description": "Short title, becomes the file name"
+        },
+        "text": {
+          "type": "string",
+          "description": "The full draft in Markdown"
+        }
+      },
+      "required": [
+        "title",
+        "text"
+      ]
+    },
+    {
+      "name": "files_roots",
+      "description": "Which folders you may read, and where drafts are saved.",
+      "command": [
+        "bridge",
+        "files_roots"
+      ]
+    }
+  ]
+}

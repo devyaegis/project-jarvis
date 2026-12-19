@@ -1,0 +1,188 @@
+{
+  "about": "the user's research library: material they gathered (Library folder, web clippings, PDFs, Word, Excel/CSV, slides, saved pages and sites), searchable by words and meaning",
+  "keywords": [
+    "research",
+    "market",
+    "competitor",
+    "competitors",
+    "library",
+    "source",
+    "sources",
+    "find",
+    "search",
+    "what do we have",
+    "what do we know",
+    "pricing",
+    "price",
+    "industry",
+    "operators",
+    "vendor",
+    "vendors",
+    "regulation",
+    "news",
+    "clipping",
+    "clippings",
+    "saved",
+    "article",
+    "report",
+    "data",
+    "statistics",
+    "stats",
+    "website",
+    "site",
+    "scrape",
+    "collect",
+    "spreadsheet",
+    "excel",
+    "csv",
+    "slides",
+    "download",
+    "downloaded",
+    "downloads",
+    "pdf",
+    "scan",
+    "scanned",
+    "ocr",
+    "recognise",
+    "recognize"
+  ],
+  "tools": [
+    {
+      "name": "library_search",
+      "description": "Search the user's research library (everything they gathered: clippings, PDFs, docs, saved pages) by words and meaning. Returns documents with #ids and the best passage. This is where research starts.",
+      "command": [
+        "bridge",
+        "library_search",
+        "query={query}"
+      ],
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "What you're looking for, in a sentence or keywords"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "timeout": 60,
+      "max_output": 5000,
+      "max_per_reply": 4
+    },
+    {
+      "name": "library_read",
+      "description": "Read a library document by its #id from library_search, in parts of ~6000 characters (PDFs included).",
+      "command": [
+        "bridge",
+        "library_read",
+        "doc={doc}",
+        "part={part}"
+      ],
+      "parameters": {
+        "doc": {
+          "type": "string",
+          "description": "The #id number, e.g. 12"
+        },
+        "part": {
+          "type": "string",
+          "description": "Which part, when it says there is more",
+          "default": "1"
+        }
+      },
+      "required": [
+        "doc"
+      ],
+      "max_output": 6800,
+      "max_per_reply": 6
+    },
+    {
+      "name": "library_ocr",
+      "description": "Recognise the text of a scanned PDF in the library (it said 'no readable text'), using Pagbabasa, in the background; it becomes searchable when done.",
+      "command": [
+        "bridge",
+        "library_ocr",
+        "doc={doc}"
+      ],
+      "parameters": {
+        "doc": {
+          "type": "string",
+          "description": "The document's #id number"
+        }
+      },
+      "required": [
+        "doc"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "library_add",
+      "description": "Save a link the user gives into their library: a web page becomes a note (Library/Web); a PDF, Word or Excel link is downloaded into Library. Then it's indexed.",
+      "command": [
+        "bridge",
+        "library_add",
+        "url={url}"
+      ],
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "A full https:// link from the user"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "library_add_download",
+      "description": "Add a file the user downloaded: copies the newest PDF/document in ~/Downloads (or the one whose name matches) into the library and indexes it. Use for 'add the PDF I just downloaded'.",
+      "command": [
+        "bridge",
+        "library_add_download",
+        [
+          "name={name}"
+        ]
+      ],
+      "parameters": {
+        "name": {
+          "type": "string",
+          "description": "Part of the file name, if the user named it; leave empty for the newest"
+        }
+      },
+      "required": [],
+      "timeout": 70
+    },
+    {
+      "name": "library_add_site",
+      "description": "Save up to N pages (and PDFs) of one website the user names into their library, in the background (about a second per page; follows the site's robots.txt, stays on that site and below the given address). Only when the user asks to collect a site.",
+      "command": [
+        "bridge",
+        "library_add_site",
+        "url={url}",
+        "max={max}"
+      ],
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "The site or section, e.g. https://vendor.com/products/"
+        },
+        "max": {
+          "type": "string",
+          "description": "How many pages at most (default 50, up to 500)",
+          "default": "50"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "library_status",
+      "description": "What's in the library: documents, folders indexed, latest additions.",
+      "command": [
+        "bridge",
+        "library_status"
+      ]
+    }
+  ]
+}

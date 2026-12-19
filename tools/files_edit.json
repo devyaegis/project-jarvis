@@ -1,0 +1,182 @@
+{
+  "about": "change the user's files on the storage drive (Docker setups, projects, notes): write, edit, rename/move, delete, make folders, undo",
+  "keywords": [
+    "file",
+    "folder",
+    "rewrite",
+    "overwrite",
+    "append",
+    "mkdir",
+    "compose",
+    "docker",
+    "dockerfile",
+    "yaml",
+    ".env",
+    ".md",
+    "edit the file",
+    "edit file",
+    "rename file",
+    "rename the file",
+    "rename folder",
+    "delete file",
+    "delete the file",
+    "delete folder",
+    "move file",
+    "move the file",
+    "move folder",
+    "move the folder",
+    "undo the edit",
+    "undo that edit",
+    "revert the file",
+    "config file"
+  ],
+  "tools": [
+    {
+      "name": "files_write",
+      "description": "Create a text file, or replace or add to one, on the user's storage drive. mode=new (default) never replaces an existing file; overwrite replaces the whole file (read it first and keep what should stay); append adds to the end. For changing part of a file use files_edit instead. Backed up first. Say what you changed and where.",
+      "command": [
+        "bridge",
+        "files_write",
+        "path={path}",
+        "text={text}",
+        [
+          "mode={mode}"
+        ]
+      ],
+      "parameters": {
+        "path": {
+          "type": "string",
+          "description": "Full path, e.g. /mnt/storage/docker/app/compose.yaml"
+        },
+        "text": {
+          "type": "string",
+          "description": "The full text to write"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "new",
+            "overwrite",
+            "append"
+          ],
+          "description": "Default new"
+        }
+      },
+      "required": [
+        "path",
+        "text"
+      ],
+      "max_output": 1500
+    },
+    {
+      "name": "files_edit",
+      "description": "Change part of a text file: replaces one exact piece of text with new text. Read the file with files_read first and copy 'old' from it exactly (a few whole lines, enough to be unique). Leave 'new' out to delete that text. Backed up first; files_undo reverses it.",
+      "command": [
+        "bridge",
+        "files_edit",
+        "path={path}",
+        "old={old}",
+        [
+          "new={new}"
+        ]
+      ],
+      "parameters": {
+        "path": {
+          "type": "string",
+          "description": "Full path of the file"
+        },
+        "old": {
+          "type": "string",
+          "description": "The exact current text to replace"
+        },
+        "new": {
+          "type": "string",
+          "description": "The text to put there instead"
+        }
+      },
+      "required": [
+        "path",
+        "old"
+      ],
+      "max_output": 1500
+    },
+    {
+      "name": "files_mkdir",
+      "description": "Make a folder (and any missing parent folders).",
+      "command": [
+        "bridge",
+        "files_mkdir",
+        "path={path}"
+      ],
+      "parameters": {
+        "path": {
+          "type": "string",
+          "description": "Full folder path"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "name": "files_move",
+      "description": "Move or rename a file or folder. Never replaces something that's already there. The user confirms on the desktop.",
+      "command": [
+        "bridge",
+        "files_move",
+        "source={source}",
+        "target={target}"
+      ],
+      "parameters": {
+        "source": {
+          "type": "string",
+          "description": "Full path now"
+        },
+        "target": {
+          "type": "string",
+          "description": "Full new path, or an existing folder to move it into"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "timeout": 200
+    },
+    {
+      "name": "files_delete",
+      "description": "Delete a file or folder (it's kept in Jarvis' backups, so files_undo brings it back). The user confirms on the desktop. Only when the user asked to delete it.",
+      "command": [
+        "bridge",
+        "files_delete",
+        "path={path}"
+      ],
+      "parameters": {
+        "path": {
+          "type": "string",
+          "description": "Full path"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "timeout": 200
+    },
+    {
+      "name": "files_undo",
+      "description": "Reverse the last file change Jarvis made (write, edit, move, delete, new folder). Call again to go further back.",
+      "command": [
+        "bridge",
+        "files_undo"
+      ]
+    },
+    {
+      "name": "files_changes",
+      "description": "The last file changes Jarvis made, newest first.",
+      "command": [
+        "bridge",
+        "files_changes"
+      ]
+    }
+  ]
+}

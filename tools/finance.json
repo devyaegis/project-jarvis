@@ -1,0 +1,964 @@
+{
+  "about": "money from Surplus: this month's spending, budget, goals, income and take-home, logging spending",
+  "keywords": [
+    "spen",
+    "money",
+    "budget",
+    "peso",
+    "₱",
+    "php",
+    "pay",
+    "paid",
+    "bought",
+    "buy",
+    "cost",
+    "price",
+    "expens",
+    "afford",
+    "saving",
+    "save ",
+    "goal",
+    "financ",
+    "salary",
+    "income",
+    "cash",
+    "bill",
+    "lunch",
+    "dinner",
+    "grocer",
+    "rent",
+    "tax",
+    "take-home",
+    "take home",
+    "payslip",
+    "net pay",
+    "deduction",
+    "sss",
+    "philhealth",
+    "pag-ibig",
+    "per person",
+    "each of us",
+    "both",
+    "utilit",
+    "bills",
+    "subscription",
+    "insurance",
+    "undo",
+    "logged",
+    "overtime",
+    "withheld",
+    "13th",
+    "statement",
+    "bank",
+    "gcash",
+    "maya",
+    "balance",
+    "export",
+    "excel",
+    "xlsx",
+    "csv",
+    "spreadsheet",
+    "backup",
+    "download",
+    "file",
+    "chart",
+    "graph",
+    "net worth",
+    "networth",
+    "trend",
+    "can i buy",
+    "can we buy",
+    "goals",
+    "save for",
+    "saving for",
+    "fund",
+    "deposit",
+    "review",
+    "rundown",
+    "overall",
+    "analysis",
+    "analyze",
+    "analyse",
+    "health",
+    "next steps",
+    "move forward",
+    "advice",
+    "thirteenth",
+    "withholding",
+    "prorat",
+    "side by side",
+    "hypothetical",
+    "what if",
+    "house",
+    "condo",
+    "mortgage",
+    "home loan",
+    "afford a home",
+    "buy a home"
+  ],
+  "tools": [
+    {
+      "name": "finance_summary",
+      "description": "This month's money at a glance: spent vs budget, what's left per day, biggest and over-budget items, savings goals. Use for 'how am I doing with money', 'how much can I still spend'.",
+      "command": [
+        "bridge",
+        "finance_summary",
+        [
+          "month={month}"
+        ]
+      ],
+      "parameters": {
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM, only for a month other than this one"
+        }
+      },
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_review",
+      "description": "Full financial review with what to do next, from Surplus' own figures: balances (from the latest bank statements), net worth and its change, spending vs budget for the last 3 months and items that keep going over, statement spending not logged yet, Surplus' health checks (emergency fund, debt, spending share, savings rate), goals, and the next steps in order with peso amounts. Changes nothing. Use for 'review my finances', 'how are we doing overall', 'what should we do next', 'give me a rundown', or after new statements came in. Repeat it as given, in order; don't add your own numbers or advice.",
+      "command": [
+        "bridge",
+        "finance_review"
+      ],
+      "parameters": {},
+      "required": [],
+      "timeout": 60,
+      "max_output": 9000,
+      "show": true
+    },
+    {
+      "name": "finance_income",
+      "description": "Income per person from Surplus, with SSS, PhilHealth, Pag-IBIG, income tax and take-home pay worked out by Surplus' own tax rules, plus the regular payslip, freelance tax to set aside, and what's left after budgeted spending. Use for income, salary, after-tax, net or take-home questions about the pay saved in Surplus (other or what-if pay: finance_tax); never estimate taxes yourself.",
+      "command": [
+        "bridge",
+        "finance_income"
+      ],
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_tax",
+      "description": "Tax and take-home calculator (Philippine rules, the same as Surplus'): monthly payslip with SSS, PhilHealth, Pag-IBIG, withholding tax and net pay, the 13th month and bonuses (₱90,000 tax-free), and the whole year. For ANY pay that isn't saved in Surplus: 'what if I earned 42000', a job offer, 'how much is my net'. who=<name> starts from that person's Surplus pay and changes only the figures given (a new salary brings a 13th month equal to it). compare=yes puts it side by side with everyone's current pay (a table: now vs what-if, and the partner): use it for 'compare', 'side by side', 'both of us'. Saves nothing. Repeat its figures exactly; never calculate tax yourself.",
+      "command": [
+        "bridge",
+        "finance_tax",
+        [
+          "who={who}"
+        ],
+        [
+          "salary={salary}"
+        ],
+        [
+          "allowance={allowance}"
+        ],
+        [
+          "taxable_allowance={taxable_allowance}"
+        ],
+        [
+          "thirteenth={thirteenth}"
+        ],
+        [
+          "bonus={bonus}"
+        ],
+        [
+          "freelance={freelance}"
+        ],
+        [
+          "type={type}"
+        ],
+        [
+          "minimum_wage={minimum_wage}"
+        ],
+        [
+          "compare={compare}"
+        ]
+      ],
+      "parameters": {
+        "who": {
+          "type": "string",
+          "description": "A name, or me/partner, to start from their Surplus pay. Leave out for someone not in Surplus"
+        },
+        "salary": {
+          "type": "string",
+          "description": "Monthly BASIC salary, digits only (42000)"
+        },
+        "allowance": {
+          "type": "string",
+          "description": "Monthly NON-taxable allowances (de minimis, e.g. rice, transport), digits only"
+        },
+        "taxable_allowance": {
+          "type": "string",
+          "description": "Monthly allowances the user says are taxable, digits only"
+        },
+        "thirteenth": {
+          "type": "string",
+          "description": "13th month for the year, only if the user gave it (default one month's basic)"
+        },
+        "bonus": {
+          "type": "string",
+          "description": "Other bonuses a year (not the 13th month), digits only"
+        },
+        "freelance": {
+          "type": "string",
+          "description": "Monthly freelance/side income, gross"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "employed",
+            "self",
+            "voluntary",
+            "ofw",
+            "kasambahay"
+          ],
+          "description": "Only if the user said; default employed"
+        },
+        "minimum_wage": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "description": "yes only for a minimum wage earner"
+        },
+        "compare": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "description": "yes = side-by-side table with everyone's pay in Surplus"
+        }
+      },
+      "timeout": 40,
+      "max_output": 6000,
+      "show": true
+    },
+    {
+      "name": "finance_13th",
+      "description": "13th month calculator (PD 851): total basic salary earned in a calendar year ÷ 12, prorated for a start or end mid-year, salary changes during the year, and unpaid absences; plus how much is tax-free. Use for 'how much is my 13th month', 'prorated 13th month', 'I started in March', 'if I resign in August', 'raise in July'. Saves nothing; repeat its figures exactly.",
+      "command": [
+        "bridge",
+        "finance_13th",
+        [
+          "who={who}"
+        ],
+        [
+          "salary={salary}"
+        ],
+        [
+          "year={year}"
+        ],
+        [
+          "start={start}"
+        ],
+        [
+          "end={end}"
+        ],
+        [
+          "raise={raise}"
+        ],
+        [
+          "unpaid={unpaid}"
+        ],
+        [
+          "days={days}"
+        ],
+        [
+          "bonus={bonus}"
+        ]
+      ],
+      "parameters": {
+        "who": {
+          "type": "string",
+          "description": "A name, or me/partner, to use their Surplus salary"
+        },
+        "salary": {
+          "type": "string",
+          "description": "Monthly basic salary at the start of the year (or at hiring), digits only"
+        },
+        "year": {
+          "type": "string",
+          "description": "Calendar year, e.g. 2027 (default: the year of start/end, else this year)"
+        },
+        "start": {
+          "type": "string",
+          "description": "First day of work if it was during the year: 2027-03-16 (or 2027-03)"
+        },
+        "end": {
+          "type": "string",
+          "description": "Last day of work if leaving during the year: 2027-08-15 (a month alone = its last day)"
+        },
+        "raise": {
+          "type": "string",
+          "description": "Salary changes during the year: '42000 from 2027-07' ('; ' between several)"
+        },
+        "unpaid": {
+          "type": "string",
+          "description": "Unpaid absence days in the year"
+        },
+        "days": {
+          "type": "string",
+          "enum": [
+            "261",
+            "313"
+          ],
+          "description": "Workdays a year for the daily rate: 261 (5-day week, default) or 313 (6-day)"
+        },
+        "bonus": {
+          "type": "string",
+          "description": "Other bonuses that year, to work out the ₱90,000 tax-free room"
+        }
+      },
+      "timeout": 40,
+      "max_output": 5000,
+      "show": true
+    },
+    {
+      "name": "finance_house",
+      "description": "House affordability, worked BACKWARDS from a price and a year or age: cash needed (down payment + buying costs), the bank loan payment, the household gross income a bank needs and the income to live comfortably with it, the monthly saving to get the cash, the gap from today's pay in Surplus, and what a cheaper house, bigger down payment or longer loan changes. Use for 'how much do I need to earn to buy a 20M house by 40', 'can we afford a house worth X in Y'. 'Early 40s' = age 41; 'by 40' = age 40. Saves nothing; repeat its figures exactly.",
+      "command": [
+        "bridge",
+        "finance_house",
+        "price={price}",
+        [
+          "by={by}"
+        ],
+        [
+          "age={age}"
+        ],
+        [
+          "who={who}"
+        ],
+        [
+          "down={down}"
+        ],
+        [
+          "rate={rate}"
+        ],
+        [
+          "years={years}"
+        ],
+        [
+          "growth={growth}"
+        ]
+      ],
+      "parameters": {
+        "price": {
+          "type": "string",
+          "description": "House price in pesos, digits only (20000000)"
+        },
+        "by": {
+          "type": "string",
+          "description": "Year to buy (2037). Give this or age"
+        },
+        "age": {
+          "type": "string",
+          "description": "Age at purchase, e.g. 41 (uses the age in Surplus). Give this or by"
+        },
+        "who": {
+          "type": "string",
+          "description": "Whose age: a name or me/partner (default me)"
+        },
+        "down": {
+          "type": "string",
+          "description": "Down payment %, only if the user said (default 20)"
+        },
+        "rate": {
+          "type": "string",
+          "description": "Loan interest % a year, only if the user said (default 7)"
+        },
+        "years": {
+          "type": "string",
+          "description": "Loan years, only if the user said (default 20)"
+        },
+        "growth": {
+          "type": "string",
+          "description": "House price growth % a year, only if the user asked (default 0 = price as given)"
+        }
+      },
+      "required": [
+        "price"
+      ],
+      "timeout": 40,
+      "max_output": 5000,
+      "show": true
+    },
+    {
+      "name": "finance_payslips",
+      "description": "ACTUAL pay from the payslips the user uploaded (Discord or the Payslips folder): take-home per month vs what Surplus expects, why they differ (overtime, absences, loans, tax), missing or unconfirmed payslips, and tax withheld this year. Use for 'did I get paid right', 'my last payslip', 'actual income', 'how much tax was withheld'. If it says the salary in Surplus is off, ask the user; only if they say yes, call finance_payslip_salary.",
+      "command": [
+        "bridge",
+        "finance_payslips",
+        [
+          "month={month}"
+        ],
+        [
+          "who={who}"
+        ]
+      ],
+      "parameters": {
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM, only for one month"
+        },
+        "who": {
+          "type": "string",
+          "description": "A name, or me/partner, only for one person"
+        }
+      },
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_payslip_salary",
+      "description": "Set someone's basic salary in Surplus to what their latest payslip shows. Only after finance_payslips flagged a difference AND the user said yes. Takes no amount: it comes from the payslip. The user confirms on the desktop.",
+      "command": [
+        "bridge",
+        "finance_payslip_salary",
+        "who={who}"
+      ],
+      "parameters": {
+        "who": {
+          "type": "string",
+          "description": "A name, or me/partner"
+        }
+      },
+      "required": [
+        "who"
+      ],
+      "timeout": 60
+    },
+    {
+      "name": "finance_statements",
+      "description": "Bank and e-wallet STATEMENTS the user uploaded (GCash, Maya, Maribank, GoTyme, any bank; Discord, /statement or the Statements folder): each account's latest balance, money in and out, spending on the statement that wasn't logged yet (waiting for review), transfers and pay. Use for 'what's my GCash balance', 'what did my bank statement show', 'did I miss logging anything', 'what's left in my account'. Read-only: adding the unlogged spending is done in Discord or Surplus. Never ask for statement passwords: they are saved on the PC with 'node passwords.js add'.",
+      "command": [
+        "bridge",
+        "finance_statements",
+        [
+          "month={month}"
+        ]
+      ],
+      "parameters": {
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM, only for one month"
+        }
+      },
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_spending",
+      "description": "Spending per budget item for a month, optionally only one item or type (e.g. food, transport, essential, lifestyle).",
+      "command": [
+        "bridge",
+        "finance_spending",
+        [
+          "month={month}"
+        ],
+        [
+          "category={category}"
+        ]
+      ],
+      "parameters": {
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM, only for a month other than this one"
+        },
+        "category": {
+          "type": "string",
+          "description": "A budget item name or type, e.g. food"
+        }
+      },
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_goals",
+      "description": "Savings goals: saved vs target, whether each is on track, and how much per month each needs.",
+      "command": [
+        "bridge",
+        "finance_goals"
+      ],
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_recent",
+      "description": "The most recent spending entries.",
+      "command": [
+        "bridge",
+        "finance_recent"
+      ],
+      "timeout": 40,
+      "show": true
+    },
+    {
+      "name": "finance_add_expense",
+      "description": "Log money the user spent WITH an amount they said, e.g. 'spent 250 on lunch'. Surplus files it under the right budget item. Never guess or make up an amount: if the user didn't say one, use finance_paid instead.",
+      "command": [
+        "bridge",
+        "finance_add_expense",
+        "amount={amount}",
+        [
+          "item={item}"
+        ],
+        [
+          "note={note}"
+        ],
+        [
+          "date={date}"
+        ]
+      ],
+      "parameters": {
+        "amount": {
+          "type": "number",
+          "description": "Amount in pesos, e.g. 250"
+        },
+        "item": {
+          "type": "string",
+          "description": "Budget item if known, e.g. food, transport"
+        },
+        "note": {
+          "type": "string",
+          "description": "What it was, e.g. 'lunch with Ana'"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD if not today"
+        }
+      },
+      "required": [
+        "amount"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "finance_paid",
+      "description": "Log budget items as paid at their BUDGETED amount, when the user paid bills or items without saying an amount, e.g. 'I paid all the utilities', 'paid rent and Netflix', 'all bills are paid'. Logs only what's still unpaid of each item's budget this month, so nothing is counted twice. Show the user exactly what it logged.",
+      "command": [
+        "bridge",
+        "finance_paid",
+        "what={what}",
+        [
+          "date={date}"
+        ],
+        [
+          "preview={preview}"
+        ]
+      ],
+      "parameters": {
+        "what": {
+          "type": "string",
+          "description": "Item names and/or groups, comma-separated, in the user's words: 'utilities', 'rent, Netflix', 'subscriptions', 'insurance', 'bills' (all essentials), 'all'"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD if not today (the month it counts for)"
+        },
+        "preview": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "description": "'yes' to only show what would be logged"
+        }
+      },
+      "required": [
+        "what"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "finance_undo",
+      "description": "Remove the spending Jarvis logged last (one finance_add_expense or one finance_paid), e.g. when the user says it was wrong. The user confirms on the desktop.",
+      "command": [
+        "bridge",
+        "finance_undo"
+      ],
+      "parameters": {},
+      "timeout": 60
+    },
+    {
+      "name": "finance_export",
+      "description": "Save data as a file the user can open: Excel (.xlsx, default) or CSV. what: spending (every entry plus by item and month), statements, payslips, accounts (balances and net worth check-ins), budget, all (all of those), plan (a saved plan's breakdown; plan=<name>, or every plan), compare (plan=A with=B), backup (the whole Surplus data as JSON). Period: month, year, or from/to (default: this year). charts=yes also saves the matching charts. Tell the user the file path it prints.",
+      "command": [
+        "bridge",
+        "finance_export",
+        "what={what}",
+        [
+          "month={month}"
+        ],
+        [
+          "year={year}"
+        ],
+        [
+          "from={from}"
+        ],
+        [
+          "to={to}"
+        ],
+        [
+          "format={format}"
+        ],
+        [
+          "plan={plan}"
+        ],
+        [
+          "with={with}"
+        ],
+        [
+          "charts={charts}"
+        ]
+      ],
+      "parameters": {
+        "what": {
+          "type": "string",
+          "enum": [
+            "spending",
+            "statements",
+            "payslips",
+            "accounts",
+            "budget",
+            "all",
+            "plan",
+            "compare",
+            "backup"
+          ]
+        },
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM"
+        },
+        "year": {
+          "type": "string",
+          "description": "YYYY"
+        },
+        "from": {
+          "type": "string",
+          "description": "YYYY-MM"
+        },
+        "to": {
+          "type": "string",
+          "description": "YYYY-MM"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "xlsx",
+            "csv"
+          ]
+        },
+        "plan": {
+          "type": "string",
+          "description": "Plan name (plan, compare)"
+        },
+        "with": {
+          "type": "string",
+          "description": "Second plan (compare)"
+        },
+        "charts": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        }
+      },
+      "required": [
+        "what"
+      ],
+      "timeout": 120,
+      "show": true
+    },
+    {
+      "name": "finance_chart",
+      "description": "Make a chart image: spending (by budget item vs budget, one month), trend (spending each month vs budget, default last 12 months), networth (net worth over time from check-ins), income (take-home from payslips by month). Plans have their own images (finance_plan_breakdown, finance_plan_compare). Give the image path it prints.",
+      "command": [
+        "bridge",
+        "finance_chart",
+        "kind={kind}",
+        [
+          "month={month}"
+        ],
+        [
+          "year={year}"
+        ],
+        [
+          "from={from}"
+        ],
+        [
+          "to={to}"
+        ]
+      ],
+      "parameters": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spending",
+            "trend",
+            "networth",
+            "income"
+          ]
+        },
+        "month": {
+          "type": "string",
+          "description": "YYYY-MM"
+        },
+        "year": {
+          "type": "string",
+          "description": "YYYY"
+        },
+        "from": {
+          "type": "string",
+          "description": "YYYY-MM"
+        },
+        "to": {
+          "type": "string",
+          "description": "YYYY-MM"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "timeout": 60,
+      "show": true
+    },
+    {
+      "name": "finance_afford",
+      "description": "Can I afford it, on the user's normal Surplus budget (not a saved plan): yes/no for a month they name, or the earliest month, after spending and the saving their goals need, keeping the emergency fund. Says why when it can't and what would make room. Changes nothing. Use for 'can I afford…', 'can we buy… in March', 'is it ok to spend 40k on…'. For a saved plan use finance_plan_afford. Repeat its verdict and figures exactly.",
+      "command": [
+        "bridge",
+        "finance_afford",
+        "amount={amount}",
+        [
+          "what={what}"
+        ],
+        [
+          "month={month}"
+        ],
+        [
+          "for={for}"
+        ],
+        [
+          "keep={keep}"
+        ]
+      ],
+      "parameters": {
+        "amount": {
+          "type": "string",
+          "description": "Price in pesos, digits only"
+        },
+        "what": {
+          "type": "string",
+          "description": "What it is, e.g. 'PS5 Pro'"
+        },
+        "month": {
+          "type": "string",
+          "description": "When they want it (2027-03 or 'March'), if they said"
+        },
+        "for": {
+          "type": "string",
+          "description": "Only if one person pays alone: their name"
+        },
+        "keep": {
+          "type": "string",
+          "description": "Minimum each person keeps, if they said"
+        }
+      },
+      "required": [
+        "amount"
+      ],
+      "timeout": 60,
+      "show": true,
+      "user_said": [
+        "amount"
+      ]
+    },
+    {
+      "name": "finance_goal_add",
+      "description": "Add a savings goal to Surplus (the user confirms on the desktop). Use when the user asks to add/save/enter something as a goal, e.g. after finance_afford offers it and they say yes. Use the amount and month the user or finance_afford gave.",
+      "command": [
+        "bridge",
+        "finance_goal_add",
+        "name={name}",
+        "target={target}",
+        [
+          "date={date}"
+        ],
+        [
+          "for={for}"
+        ],
+        [
+          "saved={saved}"
+        ],
+        [
+          "importance={importance}"
+        ]
+      ],
+      "parameters": {
+        "name": {
+          "type": "string",
+          "description": "Goal name, e.g. 'PS5 Pro'"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target in pesos, digits only"
+        },
+        "date": {
+          "type": "string",
+          "description": "Target month (2027-06 or 'June')"
+        },
+        "for": {
+          "type": "string",
+          "description": "Only if it's one person's goal: their name"
+        },
+        "saved": {
+          "type": "string",
+          "description": "Already saved toward it, if they said"
+        },
+        "importance": {
+          "type": "string",
+          "enum": [
+            "need",
+            "want",
+            "nice"
+          ],
+          "description": "need = must be on time; nice = fine if it slips"
+        }
+      },
+      "required": [
+        "name",
+        "target"
+      ],
+      "timeout": 70
+    },
+    {
+      "name": "finance_goal_change",
+      "description": "Change a Surplus savings goal: target, date, name, whose it is, importance (the user confirms on the desktop).",
+      "command": [
+        "bridge",
+        "finance_goal_change",
+        "goal={goal}",
+        [
+          "target={target}"
+        ],
+        [
+          "date={date}"
+        ],
+        [
+          "rename={rename}"
+        ],
+        [
+          "for={for}"
+        ],
+        [
+          "importance={importance}"
+        ]
+      ],
+      "parameters": {
+        "goal": {
+          "type": "string",
+          "description": "The goal's name (words from it are enough)"
+        },
+        "target": {
+          "type": "string",
+          "description": "New target in pesos"
+        },
+        "date": {
+          "type": "string",
+          "description": "New target month"
+        },
+        "rename": {
+          "type": "string",
+          "description": "New name"
+        },
+        "for": {
+          "type": "string",
+          "description": "Whose goal: a name, or 'shared'"
+        },
+        "importance": {
+          "type": "string",
+          "enum": [
+            "need",
+            "want",
+            "nice"
+          ]
+        }
+      },
+      "required": [
+        "goal"
+      ],
+      "timeout": 70
+    },
+    {
+      "name": "finance_goal_remove",
+      "description": "Delete a savings goal from Surplus, only when the user asks (they confirm on the desktop).",
+      "command": [
+        "bridge",
+        "finance_goal_remove",
+        "goal={goal}"
+      ],
+      "parameters": {
+        "goal": {
+          "type": "string",
+          "description": "The goal's name"
+        }
+      },
+      "required": [
+        "goal"
+      ],
+      "timeout": 70
+    },
+    {
+      "name": "finance_goal_save",
+      "description": "Record money put into (or taken out of, withdraw=yes) a Surplus savings goal, e.g. 'I put 2000 into the Japan fund'. Only with an amount the user said.",
+      "command": [
+        "bridge",
+        "finance_goal_save",
+        "goal={goal}",
+        "amount={amount}",
+        [
+          "withdraw={withdraw}"
+        ],
+        [
+          "by={by}"
+        ]
+      ],
+      "parameters": {
+        "goal": {
+          "type": "string",
+          "description": "The goal's name"
+        },
+        "amount": {
+          "type": "string",
+          "description": "Pesos, digits only"
+        },
+        "withdraw": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        "by": {
+          "type": "string",
+          "description": "Who put it in, if said"
+        }
+      },
+      "required": [
+        "goal",
+        "amount"
+      ],
+      "timeout": 40,
+      "user_said": [
+        "amount"
+      ]
+    }
+  ]
+}

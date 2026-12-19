@@ -1,0 +1,8 @@
+[Unit]
+Description=Jarvis: index new and changed files in your research library
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+ExecStart=%h/.local/bin/library index --quiet

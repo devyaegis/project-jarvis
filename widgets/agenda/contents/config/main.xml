@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="tileStyle" type="String">
+      <label>frosted, card or transparent</label>
+      <default>frosted</default>
+    </entry>
+    <entry name="palette" type="String">
+      <label>green, blue, purple, orange or pink</label>
+      <default>green</default>
+    </entry>
+    <entry name="days" type="Int">
+      <label>Days shown in the large size</label>
+      <default>7</default>
+    </entry>
+  </group>
+</kcfg>

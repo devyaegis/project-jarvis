@@ -1,0 +1,144 @@
+{
+  "about": "the PC: health, temperatures, updates, services, cleanup",
+  "keywords": [
+    "pc",
+    "computer",
+    "system",
+    "disk",
+    "storage",
+    "space",
+    "ram",
+    "cpu",
+    "gpu",
+    "temp",
+    "update",
+    "upgrade",
+    "service",
+    "docker",
+    "ollama",
+    "clean",
+    "cache",
+    "slow",
+    "health",
+    "crash",
+    "error",
+    "wifi",
+    "network",
+    "internet",
+    "bluetooth",
+    "restart",
+    "logs",
+    "overheat"
+  ],
+  "tools": [
+    {
+      "name": "system_report",
+      "description": "Full PC health check: disk, memory, CPU/GPU temperature, failed services, Jarvis containers, error logs, pending updates, cleanup. Use for 'how's my PC', 'anything wrong'.",
+      "command": [
+        "bridge",
+        "system_report"
+      ],
+      "timeout": 160
+    },
+    {
+      "name": "system_updates",
+      "description": "List pending package updates and when the system was last updated.",
+      "command": [
+        "bridge",
+        "system_updates"
+      ],
+      "timeout": 160
+    },
+    {
+      "name": "system_upgrade",
+      "description": "Start a full system update. The user confirms on the desktop, then a terminal opens for their password.",
+      "command": [
+        "bridge",
+        "system_upgrade"
+      ],
+      "timeout": 300
+    },
+    {
+      "name": "services_status",
+      "description": "Whether the user's watched background services (Docker, network, Jarvis bridge and reminders…) are running.",
+      "command": [
+        "bridge",
+        "services_status"
+      ]
+    },
+    {
+      "name": "service_info",
+      "description": "Status or recent log lines of one service, to find out why something isn't working.",
+      "command": [
+        "bridge",
+        "service_info",
+        "action={action}",
+        "name={name}"
+      ],
+      "parameters": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "status",
+            "logs"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "Service name, e.g. docker, NetworkManager, bluetooth"
+        }
+      },
+      "required": [
+        "action",
+        "name"
+      ]
+    },
+    {
+      "name": "service_control",
+      "description": "Start, stop or restart a service. The user confirms on the desktop.",
+      "command": [
+        "bridge",
+        "service_control",
+        "action={action}",
+        "name={name}"
+      ],
+      "parameters": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "stop",
+            "restart"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "Service name"
+        }
+      },
+      "required": [
+        "action",
+        "name"
+      ],
+      "timeout": 300
+    },
+    {
+      "name": "cleanup_report",
+      "description": "How much space the package cache, unused packages and logs take.",
+      "command": [
+        "bridge",
+        "cleanup_report"
+      ],
+      "timeout": 70
+    },
+    {
+      "name": "cleanup_run",
+      "description": "Clean the package cache, remove unused packages and trim old logs. The user confirms on the desktop, then a terminal opens for their password.",
+      "command": [
+        "bridge",
+        "cleanup_run"
+      ],
+      "timeout": 300
+    }
+  ]
+}

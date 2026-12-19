@@ -1,0 +1,92 @@
+# Jarvis in Docker. Settings come from .env (written by install.sh).
+#
+#   internal network (no internet):  jarvis ─── ollama
+#                                        └──┬──── proxy ── egress network ── internet (allowlist only)
+#
+# Only the proxy can reach the internet, and only the sites in docker/proxy/allowlist.txt.
+# The jarvis container reaches your PC only through the bridge socket in ~/.local/share/jarvis.
+
+name: jarvis
+
+networks:
+  internal:
+    internal: true        # no route to the internet
+  egress: {}
+
+volumes:
+  ollama-models: {}
+
+x-proxy-env: &proxy-env
+  HTTPS_PROXY: http://proxy:3128
+  HTTP_PROXY: http://proxy:3128
+  https_proxy: http://proxy:3128
+  http_proxy: http://proxy:3128
+  # a container's own addresses never go through the proxy (`ollama pull` talks to its server on 0.0.0.0)
+  NO_PROXY: localhost,127.0.0.1,0.0.0.0,::1,ollama,proxy
+  no_proxy: localhost,127.0.0.1,0.0.0.0,::1,ollama,proxy
+
+services:
+  proxy:
+    build: docker/proxy
+    image: jarvis-proxy
+    container_name: jarvis-proxy
+    restart: unless-stopped
+    networks: [internal, egress]
+    # also reachable from this PC only (not the network), so the PC-side timers
+    # (Discord reminders, Google sync) use the same allowlist
+    ports:
+      - "127.0.0.1:3128:3128"
+      # the model, for apps on this PC (Gisa, Isip, Sulat): one model on the GPU for everything
+      - "127.0.0.1:11434:11434"
+    environment:
+      OLLAMA_FORWARD: ollama:11434
+    volumes:
+      - ./docker/proxy/allowlist.txt:/etc/jarvis/allowlist.txt:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-latest}
+    container_name: jarvis-ollama
+    restart: unless-stopped
+    networks: [internal]
+    environment:
+      <<: *proxy-env
+      OLLAMA_KEEP_ALIVE: 30m
+      # halve the memory each word of context takes, so a 12k context fits in 6 GB with the model
+      OLLAMA_FLASH_ATTENTION: "1"
+      OLLAMA_KV_CACHE_TYPE: q8_0
+    volumes:
+      # MODELS_DIR (set by install.sh when STORAGE is used) puts the model on another drive
+      - ${MODELS_DIR:-ollama-models}:/root/.ollama
+    security_opt: [no-new-privileges:true]
+    depends_on: [proxy]
+
+  jarvis:
+    build:
+      context: .
+      dockerfile: docker/jarvis.Dockerfile
+    image: jarvis-assistant
+    container_name: jarvis-assistant
+    restart: unless-stopped
+    init: true
+    networks: [internal]
+    user: "${JARVIS_UID}:${JARVIS_GID}"
+    environment:
+      <<: *proxy-env
+      HOME: ${HOST_HOME}
+      JARVIS_OLLAMA_URL: http://ollama:11434
+    volumes:
+      # same paths as on the PC, so the widget, greeter and reminders share the data
+      - ${HOST_HOME}/.local/share/jarvis:${HOST_HOME}/.local/share/jarvis
+      - ${HOST_HOME}/.local/share/habit-tracker:${HOST_HOME}/.local/share/habit-tracker
+      - ${HOST_HOME}/.local/share/assistant:${HOST_HOME}/.local/share/assistant
+      - ${HOST_HOME}/.config/assistant:${HOST_HOME}/.config/assistant:ro
+      - ${PROJECTS_DIR}:${PROJECTS_DIR}:ro
+      - /etc/localtime:/etc/localtime:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on: [ollama]

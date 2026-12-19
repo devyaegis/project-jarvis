@@ -1,0 +1,201 @@
+{
+  "about": "Gisa, the research AI: the knowledge pool (claims from papers, web pages and the user's notes, cross-referenced), source notes, briefs, new analyses",
+  "keywords": [
+    "research",
+    "paper",
+    "papers",
+    "pdf",
+    "source",
+    "sources",
+    "study",
+    "studies",
+    "article",
+    "journal",
+    "cite",
+    "citation",
+    "literature",
+    "evidence",
+    "gisa",
+    "market",
+    "competitor",
+    "competitors",
+    "brief",
+    "knowledge",
+    "pool",
+    "claims",
+    "what do we know"
+  ],
+  "tools": [
+    {
+      "name": "research_brief",
+      "description": "Answer a research or market question from the knowledge pool: claims from all of the user's papers, saved web pages and own notes, with agreements, contradictions and gaps, each cited. Takes up to a few minutes; saved as a note. Use this FIRST for 'what do we know about X'.",
+      "command": [
+        "bridge",
+        "research_brief",
+        "question={question}"
+      ],
+      "parameters": {
+        "question": {
+          "type": "string",
+          "description": "The question, in one sentence"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "timeout": 310,
+      "max_output": 5000,
+      "max_per_reply": 2
+    },
+    {
+      "name": "research_deep",
+      "description": "Deeper brief: Gisa re-reads the best sources for the question, adds what it finds to the pool, then writes a saved brief. Runs in the background (several minutes). Use when research_brief says the pool is thin or the user wants more depth.",
+      "command": [
+        "bridge",
+        "research_deep",
+        "question={question}"
+      ],
+      "parameters": {
+        "question": {
+          "type": "string",
+          "description": "The question, in one sentence"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "research_web",
+      "description": "Save a web page into the knowledge pool: Gisa reads it, extracts its claims and cross-references them with every other source. Background (1-3 min). Use on important web documents from the library, or links the user gives.",
+      "command": [
+        "bridge",
+        "research_web",
+        "url={url}"
+      ],
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "A full https:// link"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "timeout": 40,
+      "max_per_reply": 4
+    },
+    {
+      "name": "research_add",
+      "description": "Add the user's own fact or insight to the knowledge pool (e.g. from a customer call). Use when the user says 'remember for research', 'note that', or shares first-hand knowledge about the market.",
+      "command": [
+        "bridge",
+        "research_add",
+        "thought={thought}"
+      ],
+      "parameters": {
+        "thought": {
+          "type": "string",
+          "description": "One full sentence, in the user's words"
+        }
+      },
+      "required": [
+        "thought"
+      ],
+      "timeout": 140
+    },
+    {
+      "name": "research_pool",
+      "description": "What's in the knowledge pool: sources, claims, the user's own, links, contradictions.",
+      "command": [
+        "bridge",
+        "research_pool"
+      ],
+      "timeout": 70
+    },
+    {
+      "name": "research_find",
+      "description": "Search the user's research source notes by topic, title or author. Returns citekeys. Use before research_ask.",
+      "command": [
+        "bridge",
+        "research_find",
+        "query={query}"
+      ],
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "A few keywords, e.g. 'transit frequency'"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "timeout": 80,
+      "max_per_reply": 3
+    },
+    {
+      "name": "research_ask",
+      "description": "Ask one source a question; Gisa answers from the paper itself with page numbers. Takes up to a few minutes. Repeat its answer with the page numbers.",
+      "command": [
+        "bridge",
+        "research_ask",
+        "source={source}",
+        "question={question}"
+      ],
+      "parameters": {
+        "source": {
+          "type": "string",
+          "description": "The citekey from research_find, e.g. smith2020transit"
+        },
+        "question": {
+          "type": "string",
+          "description": "The user's question, in one sentence"
+        }
+      },
+      "required": [
+        "source",
+        "question"
+      ],
+      "timeout": 310,
+      "max_output": 4000,
+      "max_per_reply": 3
+    },
+    {
+      "name": "research_analyse",
+      "description": "Have Gisa read a PDF and write a source note with a page-cited summary. Runs in the background (minutes); the user gets a desktop message when it's done.",
+      "command": [
+        "bridge",
+        "research_analyse",
+        "pdf={pdf}"
+      ],
+      "parameters": {
+        "pdf": {
+          "type": "string",
+          "description": "Full path from research_pdfs, or a file name in Downloads/Documents/~/Gisa"
+        }
+      },
+      "required": [
+        "pdf"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "research_pdfs",
+      "description": "List the newest PDFs in Downloads, Documents and ~/Gisa, with full paths.",
+      "command": [
+        "bridge",
+        "research_pdfs"
+      ],
+      "timeout": 40
+    },
+    {
+      "name": "research_status",
+      "description": "The last Gisa analyses: started, done (with the note's path) or failed (with why).",
+      "command": [
+        "bridge",
+        "research_status"
+      ]
+    }
+  ]
+}
